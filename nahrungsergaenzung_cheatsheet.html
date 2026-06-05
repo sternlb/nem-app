@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahrungsergänzungsmittel – Cheatsheet</title>
+<style>
+  :root {
+    --bg: #f0f2f5;
+    --surface: #ffffff;
+    --surface2: #f8f9fa;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+    --primary: #2563eb;
+    --mann: #1d4ed8;
+    --frau: #be185d;
+    --schwanger: #7c3aed;
+    --stillen: #0e7490;
+    --kind: #15803d;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --ok: #16a34a;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ===== HEADER ===== */
+  .page-header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: white;
+    padding: 24px 32px 20px;
+  }
+  .page-header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+  .page-header p { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+  .disclaimer {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 12px;
+  }
+
+  /* ===== PROFILE SELECTOR ===== */
+  .profile-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .profile-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .profile-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+    color: var(--text-muted);
+  }
+  .profile-btn:hover { border-color: #93c5fd; color: var(--primary); }
+  .profile-btn.active-mann { border-color: var(--mann); background: #eff6ff; color: var(--mann); font-weight: 700; }
+  .profile-btn.active-frau { border-color: var(--frau); background: #fdf2f8; color: var(--frau); font-weight: 700; }
+  .profile-btn.active-schwanger { border-color: var(--schwanger); background: #f5f3ff; color: var(--schwanger); font-weight: 700; }
+  .profile-btn.active-stillen { border-color: var(--stillen); background: #ecfeff; color: var(--stillen); font-weight: 700; }
+  .profile-btn.active-kind { border-color: var(--kind); background: #f0fdf4; color: var(--kind); font-weight: 700; }
+
+  .age-selector {
+    display: none;
+    margin-top: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .age-selector.visible { display: flex; }
+  .age-btn {
+    padding: 4px 12px;
+    border: 1.5px solid var(--kind);
+    border-radius: 999px;
+    background: white;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--kind);
+    transition: all 0.12s;
+  }
+  .age-btn:hover, .age-btn.active { background: var(--kind); color: white; }
+
+  /* ===== MAIN CONTENT ===== */
+  .main { padding: 24px 32px; max-width: 1400px; margin: 0 auto; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    margin-top: 28px;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ===== TABLE ===== */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+  }
+  thead tr {
+    background: #f1f5f9;
+    border-bottom: 2px solid var(--border);
+  }
+  th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f8fafc; }
+  tbody tr.expanded { background: #f0f7ff; }
+  td { padding: 12px 14px; vertical-align: top; }
+
+  /* ===== SUPPLEMENT NAME CELL ===== */
+  .supp-name { display: flex; align-items: flex-start; gap: 10px; min-width: 160px; }
+  .supp-icon { font-size: 20px; line-height: 1; margin-top: 2px; }
+  .supp-text {}
+  .supp-title { font-weight: 700; font-size: 14px; color: var(--text); }
+  .supp-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .cat-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== DOSAGE CELL ===== */
+  .dosage-cell { min-width: 160px; }
+  .dose-amount {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .dose-unit { font-size: 12px; color: var(--text-muted); }
+  .dose-note {
+    font-size: 11px;
+    color: var(--warning);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .dose-highlight { color: var(--primary); }
+
+  /* ===== UL CELL ===== */
+  .ul-cell { min-width: 130px; font-size: 13px; color: var(--danger); font-weight: 600; }
+
+  /* ===== TIMING CELL ===== */
+  .timing-cell { min-width: 150px; font-size: 13px; }
+  .timing-icon { margin-right: 4px; }
+
+  /* ===== INTERACTIONS ===== */
+  .interaction-badges { display: flex; flex-direction: column; gap: 4px; min-width: 200px; }
+  .int-badge {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    line-height: 1.3;
+  }
+  .int-badge.danger { background: #fef2f2; color: #991b1b; }
+  .int-badge.warning { background: #fffbeb; color: #92400e; }
+  .int-badge.ok { background: #f0fdf4; color: #14532d; }
+  .int-dot { margin-top: 3px; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .int-badge.danger .int-dot { background: #dc2626; }
+  .int-badge.warning .int-dot { background: #d97706; }
+  .int-badge.ok .int-dot { background: #16a34a; }
+
+  /* ===== EXPAND ROWS ===== */
+  .expand-row { display: none; }
+  .expand-row.visible { display: table-row; }
+  .expand-row td {
+    background: #f8fbff;
+    border-bottom: 2px solid #93c5fd;
+    padding: 20px 24px;
+  }
+  .expand-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .expand-section h4 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .expand-section ul { list-style: none; }
+  .expand-section li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid #e8f0fe;
+    font-size: 13px;
+  }
+  .expand-section li:last-child { border-bottom: none; }
+  .food-amount { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+  .food-note { font-size: 11px; color: var(--warning); margin-top: 6px; font-style: italic; }
+  .overdose-list { display: flex; flex-direction: column; gap: 4px; }
+  .overdose-item {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #991b1b;
+  }
+  .threshold-badge {
+    display: inline-block;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+  }
+  .all-dosages { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .dose-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+  }
+  .dose-card-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .dose-card-label.mann { color: var(--mann); }
+  .dose-card-label.frau { color: var(--frau); }
+  .dose-card-label.schwanger { color: var(--schwanger); }
+  .dose-card-label.stillen { color: var(--stillen); }
+  .dose-card-label.kind { color: var(--kind); }
+  .dose-card-value { font-size: 14px; font-weight: 700; color: var(--text); }
+  .dose-card-unit { font-size: 11px; color: var(--text-muted); }
+  .dose-card-note { font-size: 10px; color: var(--warning); margin-top: 3px; font-style: italic; }
+
+  .chevron {
+    display: inline-block;
+    transition: transform 0.2s;
+    color: var(--text-light);
+    font-size: 12px;
+    padding: 4px;
+  }
+  tr.expanded .chevron { transform: rotate(180deg); }
+
+  /* ===== LEGEND ===== */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: 12px;
+  }
+  .legend-title { font-weight: 700; color: var(--text-muted); width: 100%; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  /* ===== FOOD COLUMN ===== */
+  .food-col { min-width: 190px; }
+  .food-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 3px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+  .food-row:last-child { border-bottom: none; }
+  .food-name { color: var(--text); }
+  .food-mg { color: var(--text-muted); white-space: nowrap; font-size: 11px; }
+
+  /* ===== SCHEDULE SECTION ===== */
+  .schedule-section { margin-bottom: 28px; }
+  .schedule-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .schedule-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+  .schedule-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; position: relative; }
+  .timeslot-card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border-top: 4px solid #e2e8f0; }
+  .timeslot-card.ts-nuechtern { border-top-color: #dc2626; }
+  .timeslot-card.ts-fruehstueck { border-top-color: #f59e0b; }
+  .timeslot-card.ts-mittagessen { border-top-color: #3b82f6; }
+  .timeslot-card.ts-abendessen { border-top-color: #8b5cf6; }
+  .timeslot-card.ts-schlafen { border-top-color: #1d4ed8; }
+  .timeslot-header { padding: 11px 14px 8px; border-bottom: 1px solid var(--border); }
+  .timeslot-time { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
+  .timeslot-label { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .timeslot-body { padding: 10px 14px; }
+  .ts-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; border-bottom: 1px solid #f1f5f9; }
+  .ts-item:last-child { border-bottom: none; }
+  .ts-icon { font-size: 15px; line-height: 1.4; flex-shrink: 0; }
+  .ts-info {}
+  .ts-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .ts-hint { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .ts-card-hint { font-size: 11px; color: var(--warning); background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; padding: 5px 8px; margin-top: 8px; }
+  .schedule-note { font-size: 12px; color: var(--text-muted); margin-top: 12px; padding: 10px 14px; background: #f8f9fa; border-radius: 7px; border-left: 3px solid var(--primary); }
+
+  @media (max-width: 768px) {
+    .profile-bar, .main { padding-left: 16px; padding-right: 16px; }
+    .page-header { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>💊 Nahrungsergänzungsmittel – Cheatsheet</h1>
+  <p>Dosierungen, Wechselwirkungen, Lebensmittelquellen &amp; Einnahmezeiten auf einen Blick</p>
+  <div class="disclaimer">⚠️ Nur zur Information. Kein Ersatz für ärztlichen Rat. Bei bestehenden Erkrankungen oder Medikamenteneinnahme immer Rücksprache mit einem Arzt oder Apotheker halten.</div>
+</header>
+
+<div class="profile-bar">
+  <div class="profile-label">Mein Profil – zeigt passende Dosierung</div>
+  <div class="profile-buttons">
+    <button class="profile-btn" data-profile="mann" onclick="setProfile('mann', this)">👨 Mann (Erwachsen)</button>
+    <button class="profile-btn" data-profile="frau" onclick="setProfile('frau', this)">👩 Frau (Erwachsen)</button>
+    <button class="profile-btn" data-profile="schwanger" onclick="setProfile('schwanger', this)">🤰 Schwanger</button>
+    <button class="profile-btn" data-profile="stillen" onclick="setProfile('stillen', this)">🤱 Stillend</button>
+    <button class="profile-btn" data-profile="kind" onclick="setProfile('kind', this)">👧 Kind / Jugendl.</button>
+  </div>
+  <div class="age-selector" id="ageSelector">
+    <span style="font-size:12px; color:var(--text-muted); align-self:center;">Altersgruppe:</span>
+    <button class="age-btn" data-age="kind_1_3" onclick="setAge('kind_1_3', this)">1–3 J.</button>
+    <button class="age-btn" data-age="kind_4_6" onclick="setAge('kind_4_6', this)">4–6 J.</button>
+    <button class="age-btn" data-age="kind_7_12" onclick="setAge('kind_7_12', this)">7–12 J.</button>
+    <button class="age-btn" data-age="kind_13_17" onclick="setAge('kind_13_17', this)">13–17 J.</button>
+  </div>
+</div>
+
+<main class="main">
+  <div id="tableContainer"></div>
+
+  <div class="legend">
+    <div class="legend-title">Legende – Wechselwirkungen</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div><span><strong>Rot:</strong> Gefährliche Kombination / absolute Vorsicht</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#d97706"></div><span><strong>Orange:</strong> Zeitlicher Abstand empfohlen / eingeschränkt kombinieren</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div><span><strong>Grün:</strong> Gute / synergistische Kombination</span></div>
+  </div>
+</main>
+
+<footer>
+  Datenquellen: DGE Referenzwerte (2025), EFSA Tolerable Upper Intake Levels, NIH Office of Dietary Supplements · Stand: 2025
+</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const supplements = [
+  {
+    id: 'omega3',
+    name: 'Omega-3',
+    subtitle: 'DHA / EPA',
+    icon: '🐟',
+    category: 'Fettsäuren',
+    catColor: '#0369a1',
+    catBg: '#e0f2fe',
+    dosage: {
+      mann:      { amount: '250–500 mg', unit: 'EPA+DHA / Tag', note: '' },
+      frau:      { amount: '250–500 mg', unit: 'EPA+DHA / Tag', note: '' },
+      schwanger: { amount: '300–450 mg', unit: '/ Tag', note: 'mind. 200 mg DHA; ärztl. Kontrolle' },
+      stillen:   { amount: '200–350 mg', unit: 'DHA+EPA / Tag', note: 'mind. 200 mg DHA für Kindesentwicklung' },
+      kind_1_3:  { amount: '~100 mg', unit: '/ Tag', note: 'ALA aus Leinöl oft ausreichend' },
+      kind_4_6:  { amount: '100–150 mg', unit: 'EPA+DHA / Tag', note: '' },
+      kind_7_12: { amount: '150–250 mg', unit: 'EPA+DHA / Tag', note: '' },
+      kind_13_17:{ amount: '250–500 mg', unit: 'EPA+DHA / Tag', note: '' },
+    },
+    ul: '5.000 mg EPA+DHA / Tag',
+    overdoseThreshold: 'Ab ~3.000 mg / Tag',
+    overdoseSymptoms: ['Erhöhtes Blutungsrisiko', 'Magenprobleme / Übelkeit', 'Fischiger Nachgeschmack', 'Verdauungsstörungen'],
+    foods: [
+      { name: 'Lachs', amount: '~2.500 mg/100 g' },
+      { name: 'Makrele', amount: '~2.500 mg/100 g' },
+      { name: 'Hering', amount: '~1.800 mg/100 g' },
+      { name: 'Sardinen', amount: '~1.400 mg/100 g' },
+      { name: 'Walnüsse (ALA*)', amount: '~2.500 mg/100 g' },
+      { name: 'Leinöl (ALA*)', amount: '~53.000 mg/100 g' },
+    ],
+    foodNote: '*ALA muss im Körper in EPA/DHA umgewandelt werden (Effizienz ~5–15%)',
+    timing: 'Mit fettreicher Mahlzeit (morgens / mittags)',
+    timingIcon: '🌅',
+    interactions: [
+      { level: 'danger', text: 'Marcumar / Warfarin: stark erhöhtes Blutungsrisiko' },
+      { level: 'warning', text: 'ASS (Aspirin) >500 mg: synerg. Gerinnungshemmung' },
+      { level: 'warning', text: 'Andere Antikoagulantien: Rücksprache Arzt' },
+      { level: 'ok', text: 'Vitamin D3: ideal kombinierbar (beide fettlöslich)' },
+    ]
+  },
+  {
+    id: 'vitc',
+    name: 'Vitamin C',
+    subtitle: 'Ascorbinsäure',
+    icon: '🍋',
+    category: 'Vitamin',
+    catColor: '#c2410c',
+    catBg: '#fff7ed',
+    dosage: {
+      mann:      { amount: '110 mg', unit: '/ Tag', note: '' },
+      frau:      { amount: '95 mg', unit: '/ Tag', note: '' },
+      schwanger: { amount: '105 mg', unit: '/ Tag', note: '' },
+      stillen:   { amount: '125 mg', unit: '/ Tag', note: 'Erhöhter Bedarf durch Muttermilch' },
+      kind_1_3:  { amount: '20 mg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '30 mg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '45–65 mg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '85–105 mg', unit: '/ Tag', note: '' },
+    },
+    ul: '2.000 mg / Tag (EU)',
+    overdoseThreshold: 'Ab ~1.000–2.000 mg / Tag',
+    overdoseSymptoms: ['Durchfall, Blähungen', 'Magenprobleme / Übelkeit', 'Nierensteine (Oxalatbildung, ab >2 g/Tag)', 'Kopfschmerzen'],
+    foods: [
+      { name: 'Sanddorn', amount: '450 mg/100 g' },
+      { name: 'Rote Paprika', amount: '140 mg/100 g' },
+      { name: 'Brokkoli', amount: '115 mg/100 g' },
+      { name: 'Kiwi', amount: '80 mg/100 g' },
+      { name: 'Erdbeeren', amount: '60 mg/100 g' },
+      { name: 'Orange', amount: '50 mg/100 g' },
+    ],
+    foodNote: 'Hitzeempfindlich – schonend zubereiten (dünsten, roh bevorzugen)',
+    timing: 'Morgens zum Frühstück; zusammen mit Eisen einnehmen (verbessert Fe-Aufnahme um bis zu 300%)',
+    timingIcon: '☀️',
+    interactions: [
+      { level: 'ok', text: 'Eisen: verbessert Aufnahme erheblich (positiv!)' },
+      { level: 'warning', text: 'Vitamin B12: sehr hohe Dosen können B12 abbauen' },
+      { level: 'warning', text: 'Chemotherapie: Antioxidantien-Effekt evtl. kontraproduktiv → Arzt fragen' },
+      { level: 'warning', text: 'Marcumar: hohe Dosen können Wirkung beeinflussen' },
+    ]
+  },
+  {
+    id: 'vitd',
+    name: 'Vitamin D3',
+    subtitle: 'Cholecalciferol',
+    icon: '☀️',
+    category: 'Vitamin',
+    catColor: '#b45309',
+    catBg: '#fffbeb',
+    dosage: {
+      mann:      { amount: '20 µg (800 IE)', unit: '/ Tag', note: 'Bei nachgewiesenem Mangel therapeutisch höher' },
+      frau:      { amount: '20 µg (800 IE)', unit: '/ Tag', note: 'Bei nachgewiesenem Mangel therapeutisch höher' },
+      schwanger: { amount: '20 µg (800 IE)', unit: '/ Tag', note: 'Oft 50 µg (2000 IE) empfohlen, ärztl. Kontrolle' },
+      stillen:   { amount: '20 µg (800 IE)', unit: '/ Tag', note: 'Zusätzlich Vitamin D-Tropfen für Säugling!' },
+      kind_1_3:  { amount: '10 µg (400 IE)', unit: '/ Tag', note: 'Säugling: Vitamin D-Tropfen obligat' },
+      kind_4_6:  { amount: '15 µg (600 IE)', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '15–20 µg (600–800 IE)', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '20 µg (800 IE)', unit: '/ Tag', note: '' },
+    },
+    ul: '100 µg (4.000 IE) / Tag',
+    overdoseThreshold: 'Ab dauerhaft >100 µg (4000 IE) / Tag',
+    overdoseSymptoms: ['Hyperkalzämie (zu viel Calcium im Blut)', 'Übelkeit, Erbrechen, Appetitlosigkeit', 'Nierenversagen / Nierensteine', 'Calciumablagerungen in Organen', 'Schwäche, Verwirrtheit'],
+    foods: [
+      { name: 'Lachs', amount: '~16 µg/100 g' },
+      { name: 'Hering', amount: '~7,8 µg/100 g' },
+      { name: 'Thunfisch (Dose)', amount: '~5,9 µg/100 g' },
+      { name: 'Eier (Eigelb)', amount: '~2 µg/Stück' },
+      { name: 'UV-Pilze (Champignons)', amount: '~10 µg/100 g' },
+    ],
+    foodNote: '80–90% des Bedarfs wird über Sonnenlicht produziert (UVB-Strahlung auf Haut)',
+    timing: 'Morgens mit fettreicher Mahlzeit; gut mit K2 kombinieren',
+    timingIcon: '🌅',
+    interactions: [
+      { level: 'ok', text: 'Vitamin K2 (MK-7): SYNERGISTISCH – K2 lenkt Calcium in Knochen' },
+      { level: 'ok', text: 'Magnesium: wird für D3-Aktivierung benötigt' },
+      { level: 'danger', text: 'Thiazid-Diuretika (z. B. HCT): erhöhtes Hyperkalzämie-Risiko' },
+      { level: 'warning', text: 'Kortikosteroide: senken Vitamin-D-Spiegel' },
+      { level: 'warning', text: 'Antiepileptika: beschleunigen D3-Abbau' },
+    ]
+  },
+  {
+    id: 'vitk',
+    name: 'Vitamin K',
+    subtitle: 'K1 (Phyllochinon) / K2 (MK-7)',
+    icon: '🥬',
+    category: 'Vitamin',
+    catColor: '#166534',
+    catBg: '#f0fdf4',
+    dosage: {
+      mann:      { amount: '70 µg K1', unit: '/ Tag (DGE)', note: 'K2 (MK-7): 45–200 µg zusätzlich sinnvoll' },
+      frau:      { amount: '60 µg K1', unit: '/ Tag (DGE)', note: 'K2 (MK-7): 45–200 µg zusätzlich sinnvoll' },
+      schwanger: { amount: '60 µg K1', unit: '/ Tag', note: 'K2 wichtig für Knochenmineralisation des Kindes' },
+      stillen:   { amount: '60 µg K1', unit: '/ Tag', note: 'Neugeborene erhalten Vitamin-K-Prophylaxe' },
+      kind_1_3:  { amount: '15 µg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '20 µg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '30–40 µg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '50–70 µg', unit: '/ Tag', note: '' },
+    },
+    ul: 'K1/K2: kein UL bekannt (ungiftig). K3 (synth.): toxisch!',
+    overdoseThreshold: 'K1/K2 unkritisch; K3 (synthetisch) – vermeiden',
+    overdoseSymptoms: ['K1/K2: keine bekannte Toxizität', 'K3 (synthetisch, Menadion): Hämolyse, Leberschäden', 'Unnötig hohe Dosen theoretisch: Gerinnungsprobleme'],
+    foods: [
+      { name: 'Grünkohl (K1)', amount: '817 µg/100 g' },
+      { name: 'Spinat (K1)', amount: '483 µg/100 g' },
+      { name: 'Brokkoli (K1)', amount: '102 µg/100 g' },
+      { name: 'Natto (K2)', amount: '~1.000 µg/100 g' },
+      { name: 'Gouda-Käse (K2)', amount: '~75 µg/100 g' },
+      { name: 'Eier (K2)', amount: '~32 µg/100 g' },
+    ],
+    foodNote: 'K1 v. a. in Gemüse, K2 (MK-7) in fermentierten Lebensmitteln und Tier-produkten',
+    timing: 'Mit fettreicher Mahlzeit; ideal mit Vitamin D3 kombinieren',
+    timingIcon: '🍽️',
+    interactions: [
+      { level: 'danger', text: 'Marcumar / Warfarin: KONTRAINDIKATION – Vitamin-K-Antagonisten! Gleichmäßige Zufuhr notwendig' },
+      { level: 'ok', text: 'Vitamin D3: synergistisch (Calciumverwertung)' },
+      { level: 'warning', text: 'Antibiotika: reduzieren bakterielle K2-Produktion im Darm' },
+      { level: 'warning', text: 'Gallensäurebinder (Cholestyramin): reduzieren K-Aufnahme' },
+    ]
+  },
+  {
+    id: 'vitb12',
+    name: 'Vitamin B12',
+    subtitle: 'Cobalamin',
+    icon: '🔵',
+    category: 'Vitamin',
+    catColor: '#1d4ed8',
+    catBg: '#eff6ff',
+    dosage: {
+      mann:      { amount: '4 µg', unit: '/ Tag (DGE)', note: 'Bei Veganer: 250 µg Supplement empfohlen' },
+      frau:      { amount: '4 µg', unit: '/ Tag (DGE)', note: 'Bei Veganer: 250 µg Supplement empfohlen' },
+      schwanger: { amount: '4,5 µg', unit: '/ Tag', note: 'Vegane Schwangere: 500+ µg/Tag' },
+      stillen:   { amount: '5,5 µg', unit: '/ Tag', note: 'Vegane Stillende: 500+ µg/Tag unbedingt!' },
+      kind_1_3:  { amount: '1 µg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '1,5 µg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '2,5 µg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '3,5–4 µg', unit: '/ Tag', note: '' },
+    },
+    ul: 'Kein UL festgelegt (wasserlöslich)',
+    overdoseThreshold: 'Praktisch keine Toxizität bekannt',
+    overdoseSymptoms: ['Sehr selten: Akne-ähnliche Hautreaktionen', 'Theoretisch: anaphylaktoide Reaktionen (injizierbar)', 'Hohe Dosen (>1000 µg) unnötig – werden ausgeschieden'],
+    foods: [
+      { name: 'Rinderleber', amount: '65 µg/100 g' },
+      { name: 'Muscheln / Austern', amount: '20 µg/100 g' },
+      { name: 'Lachs', amount: '3,2 µg/100 g' },
+      { name: 'Eier', amount: '~2 µg/100 g' },
+      { name: 'Vollmilch', amount: '0,9 µg/100 ml' },
+    ],
+    foodNote: 'Ausschließlich in tierischen Produkten (außer angereicherten Lebensmitteln). Veganer müssen supplementieren!',
+    timing: 'Morgens auf nüchternen Magen oder mit Mahlzeit; sublingual am wirksamsten',
+    timingIcon: '🌅',
+    interactions: [
+      { level: 'danger', text: 'Metformin (Diabetes): reduziert B12-Aufnahme dauerhaft – regelmäßig kontrollieren' },
+      { level: 'warning', text: 'Protonenpumpenhemmer (Omeprazol, Pantoprazol): reduzieren Aufnahme' },
+      { level: 'warning', text: 'Alkohol: hemmt B12-Absorption und -Verwertung' },
+      { level: 'warning', text: 'Folsäure: hohe Folsäure kann B12-Mangel maskieren (neurologische Schäden drohen!)' },
+    ]
+  },
+  {
+    id: 'eisen',
+    name: 'Eisen',
+    subtitle: 'Fe – Hämeisen / Nicht-Hämeisen',
+    icon: '🩸',
+    category: 'Mineralstoff',
+    catColor: '#9f1239',
+    catBg: '#fff1f2',
+    dosage: {
+      mann:      { amount: '10 mg', unit: '/ Tag (DGE)', note: '' },
+      frau:      { amount: '15 mg', unit: '/ Tag (DGE)', note: 'Prämenopausal wegen Menstruationsverluste' },
+      schwanger: { amount: '30 mg', unit: '/ Tag', note: 'Nur nach Blutbild! Kein blindes Supplementieren' },
+      stillen:   { amount: '20 mg', unit: '/ Tag', note: '' },
+      kind_1_3:  { amount: '8 mg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '8 mg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '10–12 mg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '12–15 mg', unit: '/ Tag', note: 'Mädchen ab Menarche: 15 mg/Tag' },
+    },
+    ul: '45 mg / Tag (EU)',
+    overdoseThreshold: 'Ab >45 mg / Tag (Supplement)',
+    overdoseSymptoms: ['Verstopfung, schwarzer Stuhl', 'Übelkeit, Magenschmerzen', 'Akute Vergiftung (Kinder!): Organversagen, lebensbedrohlich', 'Langfristig: oxidativer Stress, Gewebeschäden'],
+    foods: [
+      { name: 'Schweineleber', amount: '18 mg/100 g' },
+      { name: 'Kürbiskerne', amount: '8,5 mg/100 g' },
+      { name: 'Linsen (gekocht)', amount: '3,3 mg/100 g' },
+      { name: 'Hirse', amount: '9 mg/100 g (roh)' },
+      { name: 'Spinat (schlecht bioverfügbar)', amount: '3,5 mg/100 g' },
+      { name: 'Rindfleisch', amount: '2,7 mg/100 g' },
+    ],
+    foodNote: 'Hämeisen (Fleisch) 20–30% Bioverfügbarkeit; Nicht-Hämeisen (Pflanzen) nur 5–12%. Vitamin C verdreifacht pflanzliche Aufnahme',
+    timing: 'Morgens nüchtern (30–60 min vor dem Frühstück); zusammen mit Vitamin C',
+    timingIcon: '⏰',
+    interactions: [
+      { level: 'danger', text: 'L-Thyroxin: mind. 2–4 h Abstand – Eisen hemmt Schilddrüsenhormon-Aufnahme' },
+      { level: 'danger', text: 'Calciumreiche Lebensmittel / Calcium-Supplement: hemmt Aufnahme um 30–40%' },
+      { level: 'warning', text: 'Zink: gegenseitige Hemmung – mind. 2 h Abstand' },
+      { level: 'warning', text: 'Magnesium: Abstand von 2 h empfohlen' },
+      { level: 'warning', text: 'Tetracycline, Chinolone (Antibiotika): mind. 3 h Abstand' },
+      { level: 'warning', text: 'Kaffee, schwarzer Tee, Rotwein: Tannine hemmen Aufnahme' },
+      { level: 'ok', text: 'Vitamin C: erhöht Aufnahme um bis zu 300%' },
+    ]
+  },
+  {
+    id: 'zink',
+    name: 'Zink',
+    subtitle: 'Zn – Spurenelement',
+    icon: '🔷',
+    category: 'Spurenelement',
+    catColor: '#0e7490',
+    catBg: '#ecfeff',
+    dosage: {
+      mann:      { amount: '11–16 mg', unit: '/ Tag (DGE)', note: 'Je nach Phytatzufuhr (Getreide, Hülsenfrüchte)' },
+      frau:      { amount: '7–10 mg', unit: '/ Tag (DGE)', note: 'Je nach Phytatzufuhr' },
+      schwanger: { amount: '11 mg', unit: '/ Tag', note: '' },
+      stillen:   { amount: '13 mg', unit: '/ Tag', note: '' },
+      kind_1_3:  { amount: '3 mg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '5 mg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '7–8 mg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '9–11 mg', unit: '/ Tag', note: '' },
+    },
+    ul: '25 mg / Tag (EU)',
+    overdoseThreshold: 'Ab >40 mg / Tag dauerhaft',
+    overdoseSymptoms: ['Übelkeit, Erbrechen (schon ab 50 mg)', 'Kupfermangel bei Langzeiteinnahme >40 mg', 'Geschwächtes Immunsystem (paradox)', 'Verminderte HDL-Cholesterin-Werte'],
+    foods: [
+      { name: 'Austern', amount: '~59 mg/100 g' },
+      { name: 'Rinderhack (roh)', amount: '~4,5 mg/100 g' },
+      { name: 'Kürbiskerne', amount: '~7,5 mg/100 g' },
+      { name: 'Gouda-Käse', amount: '~4 mg/100 g' },
+      { name: 'Haferflocken', amount: '~3,5 mg/100 g' },
+      { name: 'Linsen (gekocht)', amount: '~1,5 mg/100 g' },
+    ],
+    foodNote: 'Phytate in Getreide/Hülsenfrüchten hemmen Aufnahme (Einweichen, Keimen verbessert Bioverfügbarkeit)',
+    timing: 'Mit Mahlzeit (nüchtern → Übelkeit!); nicht gleichzeitig mit Eisen oder Calcium',
+    timingIcon: '🍽️',
+    interactions: [
+      { level: 'warning', text: 'Eisen: gegenseitige Hemmung – mind. 2 h Abstand' },
+      { level: 'warning', text: 'Calcium: hemmt Zinkaufnahme – Abstand halten' },
+      { level: 'warning', text: 'Tetracycline / Chinolone: mind. 3 h Abstand' },
+      { level: 'warning', text: 'Bei >15 mg/Tag: immer Kupfer (1–2 mg) miteinehmen!' },
+      { level: 'ok', text: 'Vitamin B6: synergistisch für Immunfunktion' },
+    ]
+  },
+  {
+    id: 'selen',
+    name: 'Selen',
+    subtitle: 'Se – Spurenelement',
+    icon: '🌰',
+    category: 'Spurenelement',
+    catColor: '#047857',
+    catBg: '#ecfdf5',
+    dosage: {
+      mann:      { amount: '70 µg', unit: '/ Tag (DGE)', note: '' },
+      frau:      { amount: '60 µg', unit: '/ Tag (DGE)', note: '' },
+      schwanger: { amount: '60 µg', unit: '/ Tag', note: '' },
+      stillen:   { amount: '75 µg', unit: '/ Tag', note: '' },
+      kind_1_3:  { amount: '15 µg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '25 µg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '35–45 µg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '55–70 µg', unit: '/ Tag', note: '' },
+    },
+    ul: '255 µg / Tag (EFSA)',
+    overdoseThreshold: 'Ab >300–400 µg / Tag',
+    overdoseSymptoms: ['Selenose: Haarausfall, brüchige Nägel', 'Knoblauchgeruch aus Mund und Haut', 'Nervenschäden, Kribbeln', 'Übelkeit, Durchfall', 'Herzprobleme bei Extremdosen'],
+    foods: [
+      { name: 'Paranuss ⚠️', amount: '~1.917 µg/100 g' },
+      { name: 'Thunfisch', amount: '~90 µg/100 g' },
+      { name: 'Hühnerbrust', amount: '~28 µg/100 g' },
+      { name: 'Eier', amount: '~14 µg/100 g' },
+      { name: 'Vollkornbrot', amount: '~10 µg/100 g' },
+    ],
+    foodNote: '⚠️ Paranüsse: Gehalt stark variiert (1–2 Nüsse täglich meist ausreichend, mehr kann UL überschreiten!)',
+    timing: 'Morgens mit dem Frühstück',
+    timingIcon: '☀️',
+    interactions: [
+      { level: 'warning', text: 'Vitamin C (sehr hohe Dosen): kann Selenabsorption leicht mindern' },
+      { level: 'warning', text: 'Clozapin (Antipsychotikum): erhöht Selenbedarf' },
+      { level: 'warning', text: 'Chemotherapie: Rücksprache erforderlich' },
+      { level: 'ok', text: 'Vitamin E: synergistisch als Antioxidans' },
+    ]
+  },
+  {
+    id: 'magnesium',
+    name: 'Magnesium',
+    subtitle: 'Mg – Mineralstoff',
+    icon: '🔋',
+    category: 'Mineralstoff',
+    catColor: '#4f46e5',
+    catBg: '#eef2ff',
+    dosage: {
+      mann:      { amount: '350 mg', unit: '/ Tag (DGE)', note: 'Supplement-UL: 250 mg; Rest über Nahrung' },
+      frau:      { amount: '300 mg', unit: '/ Tag (DGE)', note: 'Supplement-UL: 250 mg; Rest über Nahrung' },
+      schwanger: { amount: '310 mg', unit: '/ Tag', note: '' },
+      stillen:   { amount: '390 mg', unit: '/ Tag', note: '' },
+      kind_1_3:  { amount: '80 mg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '120 mg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '170–250 mg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '310–400 mg', unit: '/ Tag', note: '' },
+    },
+    ul: '250 mg / Tag aus Supplementen (EU)',
+    overdoseThreshold: 'Ab >250 mg / Tag (Supplement-Zusatz)',
+    overdoseSymptoms: ['Durchfall (häufig, harmlos)', 'Übelkeit, Bauchkrämpfe', 'Bei Nierenerkrankungen: ernste Symptome', 'Extrem hohe Dosen: Herzrhythmusstörungen, Atemlähmung'],
+    foods: [
+      { name: 'Kürbiskerne', amount: '534 mg/100 g' },
+      { name: 'Sonnenblumenkerne', amount: '420 mg/100 g' },
+      { name: 'Mandeln', amount: '270 mg/100 g' },
+      { name: 'Vollkornbrot', amount: '90 mg/100 g' },
+      { name: 'Spinat (gekocht)', amount: '58 mg/100 g' },
+      { name: 'Banane', amount: '36 mg/100 g' },
+    ],
+    foodNote: 'Magnesiumbisglycinat oder -citrat aus Supplements besser verträglich als Oxid',
+    timing: 'Abends (muskelentspannend, hilft bei Krämpfen und Schlaf); mit Mahlzeit',
+    timingIcon: '🌙',
+    interactions: [
+      { level: 'warning', text: 'Calcium: konkurrieren um Aufnahme – Abstand halten' },
+      { level: 'warning', text: 'Eisen, Zink: gegenseitige Hemmung – zeitlicher Abstand' },
+      { level: 'warning', text: 'Tetracycline / Chinolone: Abstand mind. 3 h' },
+      { level: 'ok', text: 'Vitamin D3: benötigt Magnesium zur Aktivierung' },
+      { level: 'ok', text: 'Vitamin B6: synergistisch für intrazelluläre Mg-Aufnahme' },
+    ]
+  },
+  {
+    id: 'folsaeure',
+    name: 'Folsäure',
+    subtitle: 'Vitamin B9',
+    icon: '🌿',
+    category: 'Vitamin',
+    catColor: '#15803d',
+    catBg: '#f0fdf4',
+    dosage: {
+      mann:      { amount: '300 µg', unit: '/ Tag (DGE)', note: 'Als Folat-Äquivalent (DFE)' },
+      frau:      { amount: '300 µg', unit: '/ Tag (DGE)', note: 'Präkonzeptionell: 400 µg Supplement täglich' },
+      schwanger: { amount: '550 µg', unit: '/ Tag (DFE)', note: '⚠️ 400 µg synthet. Folsäure ab 4 Wo vor Konzeption!' },
+      stillen:   { amount: '450 µg', unit: '/ Tag (DFE)', note: '' },
+      kind_1_3:  { amount: '120 µg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '140 µg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '180–240 µg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '300 µg', unit: '/ Tag', note: '' },
+    },
+    ul: '1.000 µg synthetische Folsäure / Tag (Supplement)',
+    overdoseThreshold: 'Ab >1.000 µg synthet. Folsäure / Tag',
+    overdoseSymptoms: ['Maskiert Vitamin-B12-Mangel (neurologische Schäden möglich!)', 'Kann Zellproliferation fördern (bei bestehenden Tumoren)', 'Schlafstörungen, Reizbarkeit bei sehr hohen Dosen'],
+    foods: [
+      { name: 'Hühnerleber', amount: '590 µg/100 g' },
+      { name: 'Edamame (Sojabohnen)', amount: '303 µg/100 g' },
+      { name: 'Spinat (roh)', amount: '194 µg/100 g' },
+      { name: 'Spargel (gekocht)', amount: '172 µg/100 g' },
+      { name: 'Avocado', amount: '81 µg/100 g' },
+    ],
+    foodNote: 'Natürliches Folat ist hitzeempfindlich und oxidationsanfällig. Nur schonend zubereiten.',
+    timing: 'Morgens mit dem Frühstück',
+    timingIcon: '☀️',
+    interactions: [
+      { level: 'danger', text: 'Methotrexat (Rheuma, Psoriasis): direkter Folsäure-Antagonist!' },
+      { level: 'warning', text: 'Antiepileptika (Phenytoin, Carbamazepin): reduzieren Folatspiegel' },
+      { level: 'warning', text: 'Vitamin B12 zusammen nehmen: hohe Folsäure maskiert sonst B12-Mangel' },
+      { level: 'warning', text: 'Alkohol: stark hemmend auf Folataufnahme' },
+    ]
+  },
+  {
+    id: 'jod',
+    name: 'Jod',
+    subtitle: 'I – Spurenelement',
+    icon: '🫁',
+    category: 'Spurenelement',
+    catColor: '#7c3aed',
+    catBg: '#f5f3ff',
+    dosage: {
+      mann:      { amount: '200 µg', unit: '/ Tag (DGE)', note: '' },
+      frau:      { amount: '200 µg', unit: '/ Tag (DGE)', note: '' },
+      schwanger: { amount: '230 µg', unit: '/ Tag', note: 'Wichtig für Schilddrüse und Hirn-entwicklung' },
+      stillen:   { amount: '260 µg', unit: '/ Tag', note: '' },
+      kind_1_3:  { amount: '80 µg', unit: '/ Tag', note: '' },
+      kind_4_6:  { amount: '100 µg', unit: '/ Tag', note: '' },
+      kind_7_12: { amount: '120–140 µg', unit: '/ Tag', note: '' },
+      kind_13_17:{ amount: '200 µg', unit: '/ Tag', note: '' },
+    },
+    ul: '600 µg / Tag (EU)',
+    overdoseThreshold: 'Ab dauerhaft >500–600 µg / Tag',
+    overdoseSymptoms: ['Schilddrüsenfunktionsstörungen (Hypo- und Hyperthyreose)', 'Jod-induzierte Thyreoiditis', 'Jod-Akne (Jodakne)', 'Metallischen Geschmack im Mund'],
+    foods: [
+      { name: 'Kabeljau / Seelachs', amount: '170–243 µg/100 g' },
+      { name: 'Nori-Algen ⚠️', amount: 'stark variabel (100–45.000 µg/g!)' },
+      { name: 'Milch', amount: '~30 µg/100 ml' },
+      { name: 'Jodsalz', amount: '~15–20 µg/g' },
+      { name: 'Eier', amount: '~13 µg/Stück' },
+    ],
+    foodNote: '⚠️ Algen können extrem hohe Jodmengen enthalten (Vorsicht bei Seetang/Kelp-Supplementen!). Deutschland: Jodmangel-Gebiet → Jodsalz verwenden',
+    timing: 'Morgens mit Mahlzeit',
+    timingIcon: '☀️',
+    interactions: [
+      { level: 'danger', text: 'Schilddrüsenerkrankungen (Hashimoto, Überfunktion): nur nach ärztl. Rücksprache!' },
+      { level: 'danger', text: 'Lithium (Psychopharmaka): erhöhtes Hypothyreose-Risiko' },
+      { level: 'warning', text: 'Schilddrüsenmedikamente (Thyroxin, Thiamazol): Wechselwirkung möglich' },
+      { level: 'warning', text: 'Andere jodhaltige Medikamente (Amiodaron): Überdosierungsrisiko' },
+    ]
+  },
+  {
+    id: 'coq10',
+    name: 'Coenzym Q10',
+    subtitle: 'Ubichinon / Ubichinol',
+    icon: '⚡',
+    category: 'Sonstige',
+    catColor: '#b45309',
+    catBg: '#fefce8',
+    dosage: {
+      mann:      { amount: '100–200 mg', unit: '/ Tag', note: 'Kein offizieller RDA; steigt mit Alter sinnvoll' },
+      frau:      { amount: '100–200 mg', unit: '/ Tag', note: 'Kein offizieller RDA' },
+      schwanger: { amount: 'Nicht empfohlen', unit: '', note: '⚠️ Nur nach ärztlicher Rücksprache' },
+      stillen:   { amount: 'Nicht empfohlen', unit: '', note: '⚠️ Datenlage unzureichend – Arzt fragen' },
+      kind_1_3:  { amount: 'Nicht empfohlen', unit: '', note: 'Körper produziert ausreichend selbst' },
+      kind_4_6:  { amount: 'Nicht empfohlen', unit: '', note: '' },
+      kind_7_12: { amount: 'Nicht empfohlen', unit: '', note: '' },
+      kind_13_17:{ amount: 'Nicht empfohlen', unit: '', note: 'Ausnahme bei Statintherapie (ärztlich)' },
+    },
+    ul: 'Kein UL festgelegt; bis 3.000 mg/Tag untersucht',
+    overdoseThreshold: 'Ab >1.200 mg / Tag',
+    overdoseSymptoms: ['Magenprobleme, Übelkeit', 'Schwindel, Kopfschmerzen', 'Schlaflosigkeit bei Einnahme abends'],
+    foods: [
+      { name: 'Rinderhackfleisch', amount: '~3,1 mg/100 g' },
+      { name: 'Schweinehackfleisch', amount: '~2,4 mg/100 g' },
+      { name: 'Hühnerbrust', amount: '~1,6 mg/100 g' },
+      { name: 'Erdnüsse', amount: '~2,7 mg/100 g' },
+      { name: 'Sesam', amount: '~2,3 mg/100 g' },
+    ],
+    foodNote: 'Geringe Mengen in Nahrung; Körper produziert Q10 selbst (Produktion sinkt ab 40 Jahren). Ubichinol besser bioverfügbar als Ubichinon.',
+    timing: 'Morgens / mittags mit fettreicher Mahlzeit (niemals abends: schlafstörend)',
+    timingIcon: '🌅',
+    interactions: [
+      { level: 'danger', text: 'Marcumar / Warfarin: kann Wirkung vermindern' },
+      { level: 'ok', text: 'Statine (Simvastatin etc.): Statine senken CoQ10 – Supplementierung sinnvoll gegen Muskelschmerzen' },
+      { level: 'warning', text: 'Betablocker: gegenseitige Wirkung möglich' },
+    ]
+  },
+  {
+    id: 'kurkuma',
+    name: 'Kurkuma / Curcumin',
+    subtitle: 'Curcuma longa',
+    icon: '🟡',
+    category: 'Sonstige',
+    catColor: '#a16207',
+    catBg: '#fefce8',
+    dosage: {
+      mann:      { amount: '500–1.000 mg', unit: 'Curcumin / Tag', note: 'Nur mit Piperin oder liposomal (Bioverfügbarkeit↑)' },
+      frau:      { amount: '500–1.000 mg', unit: 'Curcumin / Tag', note: 'Nur mit Piperin oder liposomal' },
+      schwanger: { amount: 'Nicht empfohlen', unit: '', note: '⚠️ Uterustonisierend in hohen Dosen' },
+      stillen:   { amount: 'Nicht empfohlen', unit: '', note: '⚠️ Datenlage unzureichend' },
+      kind_1_3:  { amount: 'Nicht empfohlen', unit: '', note: '' },
+      kind_4_6:  { amount: 'Nicht empfohlen', unit: '', note: '' },
+      kind_7_12: { amount: 'Nur ärztlich', unit: '', note: '' },
+      kind_13_17:{ amount: 'Nur ärztlich', unit: '', note: '' },
+    },
+    ul: 'Kein UL festgelegt; bis 12 g/Tag ohne ernste NW untersucht',
+    overdoseThreshold: 'Ab >8.000 mg / Tag (Einzeldosis)',
+    overdoseSymptoms: ['Magenprobleme / Übelkeit bei hohen Dosen', 'Durchfall', 'Gallensteinreizung', 'Erhöhte Blutungsneigung'],
+    foods: [
+      { name: 'Kurkumapulver', amount: '~3,1 g Curcumin/100 g Pulver' },
+      { name: 'Frische Kurkuma', amount: '~1–3% Curcumin' },
+    ],
+    foodNote: 'Curcumin hat sehr schlechte Bioverfügbarkeit. Piperin (schwarzer Pfeffer) erhöht Aufnahme um 2000%. Fettreiche Mahlzeit verbessert ebenfalls die Absorption.',
+    timing: 'Mit fettreicher Mahlzeit und schwarzem Pfeffer; morgens oder mittags',
+    timingIcon: '🍽️',
+    interactions: [
+      { level: 'danger', text: 'Blutverdünner (Marcumar, Aspirin): erhöhtes Blutungsrisiko' },
+      { level: 'warning', text: 'Diabetesmedikamente: kann Blutzucker senken (synerg. Effekt)' },
+      { level: 'warning', text: 'Gallensteine / Gallenwegsprobleme: kann Koliken auslösen' },
+      { level: 'warning', text: 'Immunsuppressiva: kann Wirkung beeinflussen' },
+    ]
+  },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentProfile = 'mann';
+let currentAge = 'kind_7_12';
+let expandedRows = new Set();
+
+// ============================================================
+// PROFILE LOGIC
+// ============================================================
+function getProfileKey() {
+  if (currentProfile === 'kind') return currentAge;
+  return currentProfile;
+}
+
+function setProfile(profile, btn) {
+  currentProfile = profile;
+  document.querySelectorAll('.profile-btn').forEach(b => {
+    b.className = 'profile-btn';
+  });
+  btn.classList.add('active-' + profile);
+
+  const ageSelector = document.getElementById('ageSelector');
+  if (profile === 'kind') {
+    ageSelector.classList.add('visible');
+    // set default age if none selected
+    if (!document.querySelector('.age-btn.active')) {
+      const defaultAge = document.querySelector('[data-age="kind_7_12"]');
+      if (defaultAge) defaultAge.classList.add('active');
+    }
+  } else {
+    ageSelector.classList.remove('visible');
+  }
+  renderDosages();
+}
+
+function setAge(age, btn) {
+  currentAge = age;
+  document.querySelectorAll('.age-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDosages();
+}
+
+function renderDosages() {
+  const key = getProfileKey();
+  supplements.forEach(s => {
+    const cell = document.getElementById('dose-' + s.id);
+    if (!cell) return;
+    const d = s.dosage[key];
+    if (!d) {
+      cell.innerHTML = '<span style="color:var(--text-muted)">—</span>';
+      return;
+    }
+    cell.innerHTML = `
+      <div class="dose-amount dose-highlight">${d.amount}</div>
+      <div class="dose-unit">${d.unit}</div>
+      ${d.note ? `<div class="dose-note">ℹ️ ${d.note}</div>` : ''}
+    `;
+  });
+}
+
+// ============================================================
+// EXPAND / COLLAPSE ROWS
+// ============================================================
+function toggleRow(id) {
+  const expandRow = document.getElementById('expand-' + id);
+  const mainRow = document.getElementById('row-' + id);
+  if (!expandRow || !mainRow) return;
+  if (expandedRows.has(id)) {
+    expandedRows.delete(id);
+    expandRow.classList.remove('visible');
+    mainRow.classList.remove('expanded');
+  } else {
+    expandedRows.add(id);
+    expandRow.classList.add('visible');
+    mainRow.classList.add('expanded');
+  }
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderTable(supplements, groupTitle) {
+  const key = getProfileKey();
+  let html = '';
+
+  supplements.forEach(s => {
+    const d = s.dosage[key] || { amount: '—', unit: '', note: '' };
+    const intHtml = s.interactions.slice(0, 2).map(i => `
+      <div class="int-badge ${i.level}"><div class="int-dot"></div>${i.text}</div>
+    `).join('') + (s.interactions.length > 2 ? `<div style="font-size:11px;color:var(--text-muted);margin-top:3px">+${s.interactions.length - 2} weitere → Details</div>` : '');
+
+    const allDosagesHtml = Object.entries({
+      mann: '👨 Mann',
+      frau: '👩 Frau',
+      schwanger: '🤰 Schwanger',
+      stillen: '🤱 Stillend',
+    }).map(([k, label]) => {
+      const dd = s.dosage[k];
+      if (!dd) return '';
+      return `<div class="dose-card">
+        <div class="dose-card-label ${k}">${label}</div>
+        <div class="dose-card-value">${dd.amount}</div>
+        <div class="dose-card-unit">${dd.unit}</div>
+        ${dd.note ? `<div class="dose-card-note">${dd.note}</div>` : ''}
+      </div>`;
+    }).join('') +
+    ['kind_1_3:👶 1–3 J.', 'kind_4_6:🧒 4–6 J.', 'kind_7_12:👦 7–12 J.', 'kind_13_17:🧑 13–17 J.'].map(entry => {
+      const [k, label] = entry.split(':');
+      const dd = s.dosage[k];
+      if (!dd) return '';
+      return `<div class="dose-card">
+        <div class="dose-card-label kind">${label}</div>
+        <div class="dose-card-value">${dd.amount}</div>
+        <div class="dose-card-unit">${dd.unit}</div>
+        ${dd.note ? `<div class="dose-card-note">${dd.note}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    const foodsHtml = s.foods.map(f =>
+      `<li><span>${f.name}</span><span class="food-amount">${f.amount}</span></li>`
+    ).join('');
+
+    const overdoseHtml = s.overdoseSymptoms.map(sym =>
+      `<div class="overdose-item">⚠️ ${sym}</div>`
+    ).join('');
+
+    const allInteractionsHtml = s.interactions.map(i => `
+      <div class="int-badge ${i.level}" style="margin-bottom:4px"><div class="int-dot"></div>${i.text}</div>
+    `).join('');
+
+    const topFoodsHtml = s.foods.slice(0, 4).map(f =>
+      `<div class="food-row"><span class="food-name">${f.name}</span><span class="food-mg">${f.amount}</span></div>`
+    ).join('');
+
+    html += `
+      <tr id="row-${s.id}" onclick="toggleRow('${s.id}')">
+        <td>
+          <div class="supp-name">
+            <div class="supp-icon">${s.icon}</div>
+            <div class="supp-text">
+              <div class="supp-title">${s.name}</div>
+              <div class="supp-subtitle">${s.subtitle}</div>
+              <span class="cat-badge" style="color:${s.catColor};background:${s.catBg}">${s.category}</span>
+            </div>
+          </div>
+        </td>
+        <td class="dosage-cell" id="dose-${s.id}">
+          <div class="dose-amount dose-highlight">${d.amount}</div>
+          <div class="dose-unit">${d.unit}</div>
+          ${d.note ? `<div class="dose-note">ℹ️ ${d.note}</div>` : ''}
+        </td>
+        <td class="ul-cell">${s.ul}</td>
+        <td class="food-col">${topFoodsHtml}</td>
+        <td class="timing-cell">${s.timingIcon} ${s.timing}</td>
+        <td><div class="interaction-badges">${intHtml}</div></td>
+        <td style="width:30px;text-align:center"><span class="chevron">▼</span></td>
+      </tr>
+      <tr class="expand-row" id="expand-${s.id}">
+        <td colspan="7">
+          <div class="expand-grid">
+            <div class="expand-section">
+              <h4>📊 Alle Dosierungen</h4>
+              <div class="all-dosages">${allDosagesHtml}</div>
+            </div>
+            <div class="expand-section">
+              <h4>🥗 Lebensmittelquellen</h4>
+              <ul>${foodsHtml}</ul>
+              ${s.foodNote ? `<div class="food-note">ℹ️ ${s.foodNote}</div>` : ''}
+            </div>
+            <div class="expand-section">
+              <h4>🚨 Überdosis (ab ${s.overdoseThreshold})</h4>
+              <div class="overdose-list">${overdoseHtml}</div>
+            </div>
+            <div class="expand-section">
+              <h4>⚠️ Alle Wechselwirkungen</h4>
+              ${allInteractionsHtml}
+            </div>
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+  return html;
+}
+
+// ============================================================
+// SCHEDULE DATA
+// ============================================================
+const schedule = [
+  {
+    id: 'nuechtern',
+    cssClass: 'ts-nuechtern',
+    timeLabel: '30–60 Min. vor dem Frühstück',
+    icon: '⏰',
+    label: 'Nüchtern',
+    items: [
+      { suppId: 'eisen', hint: 'Beste Resorption auf leeren Magen' },
+    ],
+    cardHint: '💊 Eisen immer zusammen mit Vitamin C einnehmen (z. B. Glas Orangensaft)',
+  },
+  {
+    id: 'fruehstueck',
+    cssClass: 'ts-fruehstueck',
+    timeLabel: 'Mit dem Frühstück',
+    icon: '🌅',
+    label: 'Frühstück',
+    items: [
+      { suppId: 'vitc',     hint: 'Unterstützt Eisenaufnahme vom nüchternen Magen' },
+      { suppId: 'vitd',     hint: 'Fettlöslich → mit fetthaltiger Mahlzeit' },
+      { suppId: 'omega3',   hint: 'Fettlöslich → mit fetthaltiger Mahlzeit' },
+      { suppId: 'vitb12',   hint: 'Nüchtern oder mit Mahlzeit' },
+      { suppId: 'folsaeure',hint: 'Mit Mahlzeit' },
+      { suppId: 'jod',      hint: 'Mit Mahlzeit' },
+      { suppId: 'selen',    hint: 'Mit Mahlzeit' },
+    ],
+    cardHint: '🥑 Fettreiche Kost (Avocado, Ei, Öl) steigert Aufnahme von D3, Omega-3 und K2 erheblich',
+  },
+  {
+    id: 'mittagessen',
+    cssClass: 'ts-mittagessen',
+    timeLabel: 'Mit dem Mittagessen',
+    icon: '🌞',
+    label: 'Mittagessen',
+    items: [
+      { suppId: 'zink',    hint: 'Mit Mahlzeit (nüchtern → Übelkeit); Abstand zu Eisen gewahrt' },
+      { suppId: 'coq10',   hint: 'Mit Fett; nicht abends (schlafstörend!)' },
+      { suppId: 'kurkuma', hint: 'Mit Fett + schwarzem Pfeffer (Piperin)' },
+    ],
+    cardHint: '⚠️ Zink nicht gleichzeitig mit dem Frühstücks-Eisen nehmen – mind. 2 h Abstand',
+  },
+  {
+    id: 'abendessen',
+    cssClass: 'ts-abendessen',
+    timeLabel: 'Mit dem Abendessen',
+    icon: '🌆',
+    label: 'Abendessen',
+    items: [
+      { suppId: 'vitk', hint: 'Fettlöslich → mit fetthaltiger Mahlzeit' },
+    ],
+    cardHint: null,
+  },
+  {
+    id: 'schlafen',
+    cssClass: 'ts-schlafen',
+    timeLabel: 'Vor dem Schlafen',
+    icon: '🌙',
+    label: 'Vor dem Schlafen',
+    items: [
+      { suppId: 'magnesium', hint: 'Muskelentspannend, verbessert Schlaf' },
+    ],
+    cardHint: '😴 Magnesiumbisglycinat oder -citrat bevorzugen – besser verträglich als Oxid',
+  },
+];
+
+function buildScheduleHtml() {
+  const suppMap = Object.fromEntries(supplements.map(s => [s.id, s]));
+  let html = `
+    <div class="schedule-section">
+      <div class="section-header" style="margin-top:0">
+        <span class="section-title">🗓️ Tagesplan – Wann was einnehmen</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="schedule-timeline">
+  `;
+  schedule.forEach(ts => {
+    html += `<div class="timeslot-card ${ts.cssClass}">
+      <div class="timeslot-header">
+        <div class="timeslot-time">${ts.icon} ${ts.timeLabel}</div>
+        <div class="timeslot-label">${ts.label}</div>
+      </div>
+      <div class="timeslot-body">`;
+    ts.items.forEach(item => {
+      const s = suppMap[item.suppId];
+      if (!s) return;
+      html += `<div class="ts-item">
+        <div class="ts-icon">${s.icon}</div>
+        <div class="ts-info">
+          <div class="ts-name">${s.name}</div>
+          <div class="ts-hint">${item.hint}</div>
+        </div>
+      </div>`;
+    });
+    if (ts.cardHint) {
+      html += `<div class="ts-card-hint">${ts.cardHint}</div>`;
+    }
+    html += `</div></div>`;
+  });
+  html += `</div>
+    <div class="schedule-note">
+      ℹ️ <strong>Grundregel:</strong> Fettlösliche Vitamine (D3, K2, Omega-3, Curcumin) immer mit einer fettreichen Mahlzeit. Eisen nüchtern + Vitamin C. Zink und Eisen nie gleichzeitig. Magnesium abends für optimale Wirkung.
+    </div>
+    </div>
+  `;
+  return html;
+}
+
+function buildPage() {
+  const container = document.getElementById('tableContainer');
+
+  const categories = [
+    { title: '🐟 Fettsäuren & Vitamine', ids: ['omega3', 'vitc', 'vitd', 'vitk', 'vitb12', 'folsaeure'] },
+    { title: '🔩 Mineralstoffe & Spurenelemente', ids: ['eisen', 'zink', 'selen', 'magnesium', 'jod'] },
+    { title: '🌿 Weitere empfohlene Supplemente', ids: ['coq10', 'kurkuma'] },
+  ];
+
+  let html = buildScheduleHtml();
+  categories.forEach(cat => {
+    const catSupps = cat.ids.map(id => supplements.find(s => s.id === id)).filter(Boolean);
+    html += `
+      <div class="section-header">
+        <span class="section-title">${cat.title}</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Supplement</th>
+              <th>Dosierung (täglich)</th>
+              <th>Tagesmax / UL</th>
+              <th>Top Quellen / 100 g</th>
+              <th>Einnahmezeit</th>
+              <th>Wechselwirkungen ⚠️</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${renderTable(catSupps)}
+          </tbody>
+        </table>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+
+  // Set default profile highlight
+  const defaultBtn = document.querySelector('[data-profile="mann"]');
+  if (defaultBtn) defaultBtn.classList.add('active-mann');
+}
+
+// Init
+buildPage();
+</script>
+</body>
+</html>

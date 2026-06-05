@@ -1,0 +1,13 @@
+# GitHub setup scripts (may contain credentials)
+setup_github.ps1
+setup_github.sh
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.suo
+*.user
