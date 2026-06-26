@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#006B5B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Supplemente">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>NEM Cheatsheet</title>
+<style>
+/* ── MD3 TOKENS ─────────────────────────────────────── */
+:root {
+  --md-primary:           #006B5B;
+  --md-on-primary:        #FFFFFF;
+  --md-primary-container: #78F8DC;
+  --md-on-primary-cont:   #00201A;
+  --md-secondary:         #4B635C;
+  --md-on-secondary:      #FFFFFF;
+  --md-sec-container:     #CDE8DF;
+  --md-surface:           #FAFDFA;
+  --md-surface-var:       #DBE5E0;
+  --md-on-surface:        #191C1B;
+  --md-on-surface-var:    #3F4945;
+  --md-outline:           #6F7975;
+  --md-outline-var:       #BFC9C4;
+  --md-error:             #BA1A1A;
+  --md-err-container:     #FFDAD6;
+  --md-on-error-cont:     #410002;
+  --md-warn:              #7B5800;
+  --md-warn-container:    #FFDEA0;
+  --md-ok:                #006E1C;
+  --md-ok-container:      #95F7A0;
+  --md-bg:                #F4FAF8;
+  --nav-h: 80px;
+  --top-h: 64px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── RESET ──────────────────────────────────────────── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { height: 100%; overscroll-behavior: none; }
+body {
+  font-family: 'Google Sans', Roboto, system-ui, sans-serif;
+  background: var(--md-bg);
+  color: var(--md-on-surface);
+  height: 100%; overflow: hidden;
+  font-size: 14px; line-height: 1.5;
+}
+
+/* ── APP SHELL ──────────────────────────────────────── */
+#app { display: flex; flex-direction: column; height: 100%; height: 100dvh; }
+
+/* ── TOP APP BAR ───────────────────────────────────── */
+.top-bar {
+  background: var(--md-surface);
+  padding-top: var(--safe-top);
+  height: calc(var(--top-h) + var(--safe-top));
+  display: flex; align-items: center; gap: 4px;
+  padding-left: 4px; padding-right: 16px;
+  position: relative; z-index: 10;
+  box-shadow: 0 1px 0 var(--md-outline-var);
+  flex-shrink: 0;
+}
+.top-bar-icon-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: none; background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--md-on-surface);
+  position: relative; overflow: hidden;
+  transition: background 0.1s;
+}
+.top-bar-icon-btn:hover { background: rgba(0,0,0,0.06); }
+.top-bar-title {
+  flex: 1; font-size: 22px; font-weight: 400;
+  color: var(--md-on-surface); letter-spacing: 0;
+}
+.profile-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px 6px 8px;
+  background: var(--md-primary-container);
+  border-radius: 999px; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 500;
+  color: var(--md-on-primary-cont);
+  position: relative; overflow: hidden;
+}
+.profile-chip span { font-size: 16px; }
+
+/* ── SCREEN CONTAINER ──────────────────────────────── */
+.screens {
+  flex: 1; overflow: hidden; position: relative;
+}
+.screen {
+  position: absolute; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-bottom: 24px;
+  opacity: 0; pointer-events: none;
+  transform: translateX(30px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.screen.active {
+  opacity: 1; pointer-events: all; transform: translateX(0);
+}
+.screen.slide-left { transform: translateX(-30px); }
+
+/* ── BOTTOM NAVIGATION ─────────────────────────────── */
+.bottom-nav {
+  background: var(--md-surface);
+  height: calc(var(--nav-h) + var(--safe-bot));
+  padding-bottom: var(--safe-bot);
+  display: flex; align-items: stretch;
+  border-top: 1px solid var(--md-outline-var);
+  flex-shrink: 0; z-index: 10;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  border: none; background: none; cursor: pointer;
+  position: relative; overflow: hidden;
+  padding: 0; min-width: 0;
+}
+.nav-indicator {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -58%);
+  width: 64px; height: 32px; border-radius: 999px;
+  background: transparent;
+  transition: background 0.2s;
+}
+.nav-item.active .nav-indicator { background: var(--md-primary-container); }
+.nav-icon {
+  font-size: 22px; position: relative; z-index: 1;
+  transition: transform 0.2s;
+}
+.nav-item.active .nav-icon { transform: scale(1.05); }
+.nav-label {
+  font-size: 12px; font-weight: 500; position: relative; z-index: 1;
+  color: var(--md-on-surface-var);
+  transition: color 0.2s, font-weight 0.2s;
+}
+.nav-item.active .nav-label { color: var(--md-primary); font-weight: 700; }
+
+/* ── CHIPS ROW ─────────────────────────────────────── */
+.chips-row {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 12px 16px; scrollbar-width: none;
+  flex-shrink: 0;
+}
+.chips-row::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px; border-radius: 8px; border: 1px solid var(--md-outline-var);
+  background: var(--md-surface); cursor: pointer; white-space: nowrap;
+  font-size: 14px; color: var(--md-on-surface-var); font-weight: 500;
+  position: relative; overflow: hidden; transition: all 0.15s;
+}
+.chip.active {
+  background: var(--md-sec-container); border-color: var(--md-sec-container);
+  color: var(--md-on-primary-cont); font-weight: 700;
+}
+.chip-check { font-size: 16px; display: none; }
+.chip.active .chip-check { display: inline; }
+
+/* ── SUPPLEMENT LIST ───────────────────────────────── */
+.supp-list { padding: 0 12px; display: flex; flex-direction: column; gap: 8px; }
+
+.supp-card {
+  background: var(--md-surface); border-radius: 12px;
+  padding: 16px; cursor: pointer;
+  position: relative; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 1px 3px 1px rgba(0,0,0,.04);
+  transition: box-shadow 0.2s;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.supp-card:active { box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.card-icon { font-size: 32px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+.card-body { flex: 1; min-width: 0; }
+.card-title { font-size: 16px; font-weight: 600; color: var(--md-on-surface); }
+.card-subtitle { font-size: 13px; color: var(--md-on-surface-var); margin-top: 1px; }
+.card-row2 { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.cat-chip {
+  font-size: 11px; font-weight: 600; padding: 2px 8px;
+  border-radius: 4px; letter-spacing: 0.2px;
+}
+.card-dose { margin-left: auto; text-align: right; flex-shrink: 0; }
+.dose-val { font-size: 17px; font-weight: 700; color: var(--md-primary); }
+.dose-unit { font-size: 11px; color: var(--md-on-surface-var); }
+.timing-tag {
+  font-size: 11px; color: var(--md-on-surface-var);
+  display: flex; align-items: center; gap: 4px;
+  background: var(--md-bg); padding: 3px 7px; border-radius: 6px;
+}
+
+/* ── TAGESPLAN SCREEN ──────────────────────────────── */
+.plan-list { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.timeslot-card {
+  background: var(--md-surface); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.ts-header {
+  padding: 14px 16px 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.ts-time-badge {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.ts-info {}
+.ts-when { font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--md-on-surface-var); }
+.ts-name { font-size: 17px; font-weight: 700; margin-top: 1px; }
+.ts-divider { height: 1px; background: var(--md-outline-var); margin: 0 16px; }
+.ts-items { padding: 8px 16px 12px; display: flex; flex-direction: column; gap: 0; }
+.ts-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--md-bg);
+  cursor: pointer; position: relative; overflow: hidden;
+}
+.ts-item:last-child { border-bottom: none; }
+.ts-item-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.ts-item-info { flex: 1; }
+.ts-item-name { font-size: 14px; font-weight: 600; }
+.ts-item-hint { font-size: 12px; color: var(--md-on-surface-var); margin-top: 2px; }
+.ts-tip {
+  margin: 8px 16px 12px;
+  background: var(--md-warn-container); border-radius: 8px;
+  padding: 10px 12px; font-size: 12px; color: var(--md-warn);
+}
+
+/* ── SEARCH SCREEN ─────────────────────────────────── */
+.search-header { padding: 12px 16px; }
+.search-field {
+  background: var(--md-surface-var); border-radius: 28px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 20px;
+}
+.search-field input {
+  border: none; background: none; flex: 1; font-size: 16px;
+  color: var(--md-on-surface); outline: none;
+  font-family: inherit;
+}
+.search-field input::placeholder { color: var(--md-outline); }
+.search-icon { font-size: 20px; color: var(--md-outline); flex-shrink: 0; }
+#searchResults { padding: 0 12px; display: flex; flex-direction: column; gap: 8px; }
+
+/* ── PROFILE SCREEN ────────────────────────────────── */
+.profile-screen { padding: 16px; }
+.profile-section-title {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--md-on-surface-var);
+  margin-bottom: 12px; margin-top: 20px;
+}
+.profile-section-title:first-child { margin-top: 0; }
+.profile-options { display: flex; flex-direction: column; gap: 8px; }
+.profile-option {
+  background: var(--md-surface); border-radius: 12px;
+  padding: 16px; cursor: pointer; display: flex; align-items: center; gap: 14px;
+  border: 2px solid transparent;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  transition: all 0.18s;
+  position: relative; overflow: hidden;
+}
+.profile-option.selected {
+  border-color: var(--md-primary);
+  background: #F0FAF7;
+}
+.profile-opt-icon { font-size: 28px; flex-shrink: 0; }
+.profile-opt-info { flex: 1; }
+.profile-opt-name { font-size: 16px; font-weight: 600; }
+.profile-opt-desc { font-size: 12px; color: var(--md-on-surface-var); margin-top: 2px; }
+.profile-check {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--md-primary); display: none;
+  align-items: center; justify-content: center;
+  color: white; font-size: 14px; flex-shrink: 0;
+}
+.profile-option.selected .profile-check { display: flex; }
+.age-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.age-option {
+  background: var(--md-surface); border-radius: 10px;
+  padding: 14px 16px; cursor: pointer; text-align: center;
+  border: 2px solid transparent;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  font-size: 15px; font-weight: 600;
+  color: var(--md-on-surface);
+  transition: all 0.15s;
+  position: relative; overflow: hidden;
+}
+.age-option.selected { border-color: var(--md-primary); background: #F0FAF7; color: var(--md-primary); }
+.age-sub { font-size: 11px; color: var(--md-outline); font-weight: 400; display: block; margin-top: 2px; }
+#ageSection { display: none; }
+#ageSection.visible { display: block; }
+
+/* ── BOTTOM SHEET ──────────────────────────────────── */
+.sheet-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0);
+  pointer-events: none;
+  transition: background 0.3s;
+}
+.sheet-overlay.open {
+  background: rgba(0,0,0,0.45);
+  pointer-events: all;
+}
+.bottom-sheet {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--md-surface);
+  border-radius: 28px 28px 0 0;
+  max-height: 92dvh; min-height: 40dvh;
+  overflow: hidden; display: flex; flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  z-index: 101;
+  padding-bottom: var(--safe-bot);
+}
+.sheet-overlay.open .bottom-sheet { transform: translateY(0); }
+.sheet-handle {
+  flex-shrink: 0; display: flex; justify-content: center;
+  padding: 12px 0 4px;
+  cursor: grab;
+}
+.sheet-handle-bar {
+  width: 32px; height: 4px; border-radius: 2px;
+  background: var(--md-outline-var);
+}
+.sheet-scroll { flex: 1; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0 20px 32px;
+}
+.sheet-header { display: flex; gap: 16px; align-items: flex-start; padding: 8px 0 16px; }
+.sheet-icon { font-size: 40px; flex-shrink: 0; }
+.sheet-title-block { flex: 1; }
+.sheet-title { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.sheet-sub { font-size: 14px; color: var(--md-on-surface-var); margin-top: 3px; }
+.sheet-cat-chip { display: inline-flex; margin-top: 6px; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.sheet-section { margin-top: 20px; }
+.sheet-section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--md-on-surface-var);
+  margin-bottom: 10px;
+}
+.dose-profile-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.dose-pchip {
+  padding: 6px 14px; border-radius: 8px;
+  background: var(--md-surface-var); border: none; cursor: pointer;
+  font-size: 13px; color: var(--md-on-surface-var); font-weight: 500;
+  transition: all 0.15s;
+}
+.dose-pchip.active {
+  background: var(--md-primary); color: white; font-weight: 700;
+}
+.dose-display {
+  background: var(--md-primary-container); border-radius: 12px;
+  padding: 16px; text-align: center;
+}
+.dose-display-val { font-size: 28px; font-weight: 700; color: var(--md-on-primary-cont); }
+.dose-display-unit { font-size: 14px; color: var(--md-primary); margin-top: 2px; }
+.dose-display-note { font-size: 12px; color: var(--md-warn); margin-top: 6px; }
+.ul-badge {
+  display: inline-block; background: var(--md-err-container);
+  color: var(--md-on-error-cont); padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; font-weight: 600; margin-top: 8px;
+}
+.food-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--md-bg);
+}
+.food-item:last-child { border-bottom: none; }
+.food-name-s { font-size: 14px; font-weight: 500; }
+.food-amt { font-size: 13px; color: var(--md-on-surface-var); font-weight: 600; }
+.food-note-s { font-size: 12px; color: var(--md-warn); margin-top: 8px; font-style: italic; }
+.overdose-chips { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.od-chip {
+  background: var(--md-err-container); color: var(--md-on-error-cont);
+  padding: 8px 12px; border-radius: 8px; font-size: 13px;
+}
+.int-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.int-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; font-size: 13px;
+}
+.int-item.danger { background: var(--md-err-container); color: #680000; }
+.int-item.warning { background: var(--md-warn-container); color: #4A3500; }
+.int-item.ok { background: var(--md-ok-container); color: #003907; }
+.int-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.int-item.danger .int-dot { background: var(--md-error); }
+.int-item.warning .int-dot { background: var(--md-warn); }
+.int-item.ok .int-dot { background: var(--md-ok); }
+.sheet-close-btn {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--md-surface-var); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--md-on-surface-var);
+  z-index: 2;
+}
+
+/* ── RIPPLE ─────────────────────────────────────────── */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple-wave {
+  position: absolute; border-radius: 50%;
+  background: rgba(0,0,0,0.08); transform: scale(0);
+  animation: ripple-anim 0.5s linear;
+  pointer-events: none;
+}
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ── FAB ────────────────────────────────────────────── */
+.fab {
+  position: fixed;
+  bottom: calc(var(--nav-h) + var(--safe-bot) + 20px);
+  right: 20px;
+  width: 56px; height: 56px; border-radius: 16px;
+  background: var(--md-primary); color: white;
+  font-size: 30px; font-weight: 300; line-height: 1;
+  border: none; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,107,91,0.4);
+  display: none; align-items: center; justify-content: center;
+  z-index: 50; transition: transform 0.15s, box-shadow 0.15s;
+}
+.fab.visible { display: flex; }
+.fab:active { transform: scale(0.94); box-shadow: 0 2px 6px rgba(0,107,91,0.3); }
+
+/* ── MEINE SCREEN ───────────────────────────────────── */
+.subnav-row {
+  display: flex; gap: 0; padding: 12px 16px 8px;
+  background: var(--md-surface);
+  border-bottom: 1px solid var(--md-outline-var);
+  position: sticky; top: 0; z-index: 5;
+}
+.subnav-chip {
+  flex: 1; text-align: center;
+  padding: 8px 4px; font-size: 14px; font-weight: 500;
+  color: var(--md-on-surface-var); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s; border-radius: 4px 4px 0 0;
+}
+.subnav-chip.active { color: var(--md-primary); border-bottom-color: var(--md-primary); font-weight: 700; }
+.meine-tab { display: none; padding: 0 0 80px; }
+.meine-tab.active { display: block; }
+
+/* ── DASHBOARD ──────────────────────────────────────── */
+.dashboard-header {
+  padding: 16px 16px 8px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dashboard-date { font-size: 16px; font-weight: 700; }
+.dashboard-profile { font-size: 13px; color: var(--md-on-surface-var); margin-top: 2px; }
+.warning-section { padding: 0 12px 4px; }
+.warning-card {
+  background: var(--md-err-container); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 8px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.warning-card.overdose { background: #FFDAD6; border-left: 4px solid var(--md-error); }
+.warning-icon { font-size: 20px; flex-shrink: 0; }
+.warning-text {}
+.warning-title { font-size: 13px; font-weight: 700; color: var(--md-error); }
+.warning-desc { font-size: 12px; color: #680000; margin-top: 2px; }
+.progress-section { padding: 8px 12px; }
+.progress-section-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.7px; color: var(--md-on-surface-var);
+  padding: 4px 4px 10px;
+}
+.nutrient-card {
+  background: var(--md-surface); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+.nutrient-row1 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.nutrient-name { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.nutrient-amounts { font-size: 13px; color: var(--md-on-surface-var); text-align: right; }
+.nutrient-taken { font-size: 15px; font-weight: 700; }
+.nutrient-rda { font-size: 11px; }
+.progress-bar-track {
+  height: 8px; background: var(--md-surface-var);
+  border-radius: 4px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; border-radius: 4px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-bar-fill.ok { background: var(--md-ok); }
+.progress-bar-fill.low { background: var(--md-warn); }
+.progress-bar-fill.over { background: var(--md-error); }
+.nutrient-status-tag {
+  display: inline-block; margin-top: 6px;
+  font-size: 11px; font-weight: 600; padding: 2px 8px;
+  border-radius: 4px;
+}
+.nutrient-status-tag.ok { background: var(--md-ok-container); color: var(--md-ok); }
+.nutrient-status-tag.low { background: var(--md-warn-container); color: var(--md-warn); }
+.nutrient-status-tag.over { background: var(--md-err-container); color: var(--md-error); }
+.nutrient-status-tag.zero { background: var(--md-surface-var); color: var(--md-on-surface-var); }
+.empty-dashboard {
+  text-align: center; padding: 48px 32px 20px;
+}
+.empty-dashboard-icon { font-size: 52px; margin-bottom: 12px; }
+.empty-dashboard-title { font-size: 18px; font-weight: 700; }
+.empty-dashboard-desc { font-size: 14px; color: var(--md-on-surface-var); margin-top: 6px; line-height: 1.5; }
+
+/* ── LOG ENTRIES ────────────────────────────────────── */
+.log-section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.7px; color: var(--md-on-surface-var);
+  padding: 16px 16px 8px;
+}
+.log-entry {
+  background: var(--md-surface); margin: 0 12px 8px;
+  border-radius: 12px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+.log-entry-icon { font-size: 24px; flex-shrink: 0; }
+.log-entry-info { flex: 1; min-width: 0; }
+.log-entry-name { font-size: 14px; font-weight: 600; }
+.log-entry-meta { font-size: 12px; color: var(--md-on-surface-var); margin-top: 2px; }
+.log-entry-time {
+  font-size: 13px; font-weight: 700; color: var(--md-primary);
+  flex-shrink: 0; text-align: right;
+}
+.log-delete-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: none; border: none; cursor: pointer;
+  color: var(--md-outline); font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.log-delete-btn:active { background: var(--md-err-container); color: var(--md-error); }
+.empty-log {
+  text-align: center; padding: 48px 32px;
+  color: var(--md-on-surface-var);
+}
+.empty-log-icon { font-size: 40px; margin-bottom: 10px; }
+
+/* ── ADD ENTRY SHEET ────────────────────────────────── */
+.add-sheet-search {
+  background: var(--md-surface-var); border-radius: 28px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; margin: 8px 20px 12px;
+}
+.add-sheet-search input {
+  border: none; background: none; flex: 1; font-size: 15px;
+  color: var(--md-on-surface); outline: none; font-family: inherit;
+}
+.add-section-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.7px; color: var(--md-on-surface-var);
+  padding: 4px 20px 8px;
+}
+.add-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: background 0.1s;
+}
+.add-item:hover { background: var(--md-bg); }
+.add-item.selected { background: #E8F5F2; }
+.add-item-icon { font-size: 22px; flex-shrink: 0; }
+.add-item-info { flex: 1; }
+.add-item-name { font-size: 14px; font-weight: 600; }
+.add-item-sub { font-size: 12px; color: var(--md-on-surface-var); margin-top: 1px; }
+.add-item-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--md-primary); color: white;
+  display: none; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+}
+.add-item.selected .add-item-check { display: flex; }
+.add-form-footer {
+  position: sticky; bottom: 0; background: var(--md-surface);
+  border-top: 1px solid var(--md-outline-var);
+  padding: 12px 20px calc(12px + var(--safe-bot));
+  display: none;
+}
+.add-form-footer.visible { display: block; }
+.add-form-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.add-field {
+  flex: 1; display: flex; flex-direction: column; gap: 4px;
+}
+.add-field label { font-size: 11px; font-weight: 700; color: var(--md-on-surface-var); text-transform: uppercase; letter-spacing: 0.5px; }
+.add-field input {
+  background: var(--md-surface-var); border: none; border-radius: 10px;
+  padding: 10px 14px; font-size: 15px; font-weight: 600;
+  color: var(--md-on-surface); outline: none; font-family: inherit;
+  width: 100%;
+}
+.add-field input:focus { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+.add-save-btn {
+  width: 100%; padding: 14px; border-radius: 12px;
+  background: var(--md-primary); color: white;
+  border: none; cursor: pointer; font-size: 16px; font-weight: 700;
+  font-family: inherit; letter-spacing: 0.3px;
+  transition: opacity 0.15s;
+}
+.add-save-btn:disabled { opacity: 0.5; cursor: default; }
+.add-divider { height: 1px; background: var(--md-outline-var); margin: 4px 20px; }
+
+/* ── MISC ───────────────────────────────────────────── */
+.section-label {
+  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--md-on-surface-var);
+  padding: 16px 16px 8px;
+}
+.divider { height: 1px; background: var(--md-outline-var); margin: 4px 16px; }
+.empty-state {
+  text-align: center; padding: 60px 32px; color: var(--md-on-surface-var);
+}
+.empty-state-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-state-text { font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- TOP APP BAR -->
+  <div class="top-bar">
+    <button class="top-bar-icon-btn ripple-container" id="backBtn" style="display:none" onclick="goBack()">‹</button>
+    <div class="top-bar-title" id="topTitle">Supplemente</div>
+    <button class="profile-chip ripple-container" onclick="navTo('profile')">
+      <span id="profileEmoji">👨</span>
+      <span id="profileName">Mann</span>
+    </button>
+  </div>
+
+  <!-- SCREENS -->
+  <div class="screens">
+
+    <!-- HOME: Supplement List -->
+    <div class="screen active" id="screen-home">
+      <div class="chips-row" id="filterChips"></div>
+      <div class="supp-list" id="suppList"></div>
+    </div>
+
+    <!-- PLAN: Tagesplan -->
+    <div class="screen" id="screen-plan">
+      <div class="plan-list" id="planList"></div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="screen" id="screen-search">
+      <div class="search-header">
+        <div class="search-field">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="Supplement suchen…" oninput="doSearch(this.value)" autocomplete="off">
+        </div>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="screen-profile">
+      <div class="profile-screen">
+        <div class="profile-section-title">Personengruppe</div>
+        <div class="profile-options" id="profileOptions"></div>
+        <div id="ageSection">
+          <div class="profile-section-title" style="margin-top:16px">Altersgruppe</div>
+          <div class="age-grid" id="ageGrid"></div>
+        </div>
+        <div class="profile-section-title" style="margin-top:24px">ℹ️ Info</div>
+        <div style="background:var(--md-surface);border-radius:12px;padding:16px;font-size:13px;color:var(--md-on-surface-var);line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.06)">
+          Die Dosierungen basieren auf den Referenzwerten der <b>DGE (2025)</b> und den Tolerable Upper Intake Levels der <b>EFSA</b>. Diese App ersetzt keine ärztliche Beratung.<br><br>
+          Bei bestehenden Erkrankungen oder Medikamenteneinnahme immer Rücksprache mit einem Arzt oder Apotheker halten.
+        </div>
+      </div>
+    </div>
+
+    <!-- MEINE SUPPLEMENTE -->
+    <div class="screen" id="screen-meine">
+      <div class="subnav-row">
+        <div class="subnav-chip active" id="subnav-overview" onclick="setMeineTab('overview')">📊 Übersicht</div>
+        <div class="subnav-chip" id="subnav-log" onclick="setMeineTab('log')">📋 Einnahmen</div>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div class="meine-tab active" id="tab-overview">
+        <div class="dashboard-header">
+          <div>
+            <div class="dashboard-date" id="dashDate"></div>
+            <div class="dashboard-profile" id="dashProfile"></div>
+          </div>
+        </div>
+        <div id="warningsSection"></div>
+        <div id="progressSection"></div>
+      </div>
+
+      <!-- LOG TAB -->
+      <div class="meine-tab" id="tab-log">
+        <div id="logSection"></div>
+      </div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active ripple-container" data-screen="home" onclick="navTo('home')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">💊</span>
+      <span class="nav-label">Übersicht</span>
+    </button>
+    <button class="nav-item ripple-container" data-screen="plan" onclick="navTo('plan')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">🗓️</span>
+      <span class="nav-label">Tagesplan</span>
+    </button>
+    <button class="nav-item ripple-container" data-screen="search" onclick="navTo('search')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">🔍</span>
+      <span class="nav-label">Suche</span>
+    </button>
+    <button class="nav-item ripple-container" data-screen="profile" onclick="navTo('profile')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Profil</span>
+    </button>
+    <button class="nav-item ripple-container" data-screen="meine" onclick="navTo('meine')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">✅</span>
+      <span class="nav-label">Meine</span>
+    </button>
+  </nav>
+  <button class="fab ripple-container" id="mainFab" onclick="openAddEntrySheet()">＋</button>
+
+</div><!-- /app -->
+
+<!-- BOTTOM SHEET -->
+<div class="sheet-overlay" id="sheetOverlay" onclick="closeSheetOnOverlay(event)">
+  <div class="bottom-sheet" id="bottomSheet">
+    <button class="sheet-close-btn" onclick="closeSheet()">✕</button>
+    <div class="sheet-handle"><div class="sheet-handle-bar"></div></div>
+    <div class="sheet-scroll" id="sheetContent"></div>
+  </div>
+</div>
+
+<!-- ADD ENTRY SHEET -->
+<div class="sheet-overlay" id="addSheetOverlay" onclick="closeAddSheetOnOverlay(event)">
+  <div class="bottom-sheet" id="addBottomSheet" style="max-height:88dvh">
+    <button class="sheet-close-btn" onclick="closeAddEntrySheet()">✕</button>
+    <div class="sheet-handle"><div class="sheet-handle-bar"></div></div>
+    <div style="padding:4px 20px 0;font-size:18px;font-weight:700">Einnahme hinzufügen</div>
+    <div class="sheet-scroll" id="addSheetContent" style="padding:0 0 0">
+      <div class="add-sheet-search">
+        <span style="font-size:18px;color:var(--md-outline)">🔍</span>
+        <input type="search" id="addSearchInput" placeholder="Supplement suchen…"
+          oninput="filterAddItems(this.value)" autocomplete="off">
+      </div>
+      <div id="addItemsList"></div>
+    </div>
+    <div class="add-form-footer" id="addFormFooter">
+      <div class="add-form-row">
+        <div class="add-field">
+          <label>Menge</label>
+          <input type="text" id="addAmount" placeholder="z.B. 500 mg">
+        </div>
+        <div class="add-field" style="max-width:120px">
+          <label>Uhrzeit</label>
+          <input type="time" id="addTime">
+        </div>
+      </div>
+      <button class="add-save-btn" id="addSaveBtn" onclick="saveEntry()">Hinzufügen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════════════
+const supplements = [
+  {
+    id:'omega3', name:'Omega-3', subtitle:'DHA / EPA', icon:'🐟',
+    category:'Fettsäuren', catColor:'#0369a1', catBg:'#e0f2fe',
+    timing:'Frühstück', timingIcon:'🌅',
+    dosage:{
+      mann:     {amount:'250–500 mg', unit:'EPA+DHA/Tag', note:''},
+      frau:     {amount:'250–500 mg', unit:'EPA+DHA/Tag', note:''},
+      schwanger:{amount:'300–450 mg', unit:'/Tag', note:'mind. 200 mg DHA; ärztl. Kontrolle'},
+      stillen:  {amount:'200–350 mg', unit:'DHA+EPA/Tag', note:'mind. 200 mg DHA für Kindesentwicklung'},
+      kind_1_3: {amount:'~100 mg', unit:'/Tag', note:'ALA aus Leinöl oft ausreichend'},
+      kind_4_6: {amount:'100–150 mg', unit:'EPA+DHA/Tag', note:''},
+      kind_7_12:{amount:'150–250 mg', unit:'EPA+DHA/Tag', note:''},
+      kind_13_17:{amount:'250–500 mg', unit:'EPA+DHA/Tag', note:''},
+    },
+    ul:'5.000 mg EPA+DHA/Tag',
+    overdoseThreshold:'Ab ~3.000 mg/Tag',
+    overdoseSymptoms:['Erhöhtes Blutungsrisiko','Magenprobleme / Übelkeit','Fischiger Nachgeschmack','Verdauungsstörungen'],
+    foods:[
+      {name:'Lachs', amount:'~2.500 mg/100 g'},
+      {name:'Makrele', amount:'~2.500 mg/100 g'},
+      {name:'Hering', amount:'~1.800 mg/100 g'},
+      {name:'Sardinen', amount:'~1.400 mg/100 g'},
+      {name:'Walnüsse (ALA*)', amount:'~2.500 mg/100 g'},
+    ],
+    foodNote:'*ALA muss in EPA/DHA umgewandelt werden (~5–15% Effizienz)',
+    interactions:[
+      {level:'danger', text:'Marcumar / Warfarin: stark erhöhtes Blutungsrisiko'},
+      {level:'warning', text:'ASS (Aspirin) >500 mg: synerg. Gerinnungshemmung'},
+      {level:'ok', text:'Vitamin D3: ideal kombinierbar (beide fettlöslich)'},
+    ]
+  },
+  {
+    id:'vitc', name:'Vitamin C', subtitle:'Ascorbinsäure', icon:'🍋',
+    category:'Vitamin', catColor:'#c2410c', catBg:'#fff7ed',
+    timing:'Frühstück', timingIcon:'☀️',
+    dosage:{
+      mann:     {amount:'110 mg', unit:'/Tag', note:''},
+      frau:     {amount:'95 mg', unit:'/Tag', note:''},
+      schwanger:{amount:'105 mg', unit:'/Tag', note:''},
+      stillen:  {amount:'125 mg', unit:'/Tag', note:'Erhöhter Bedarf durch Muttermilch'},
+      kind_1_3: {amount:'20 mg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'30 mg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'45–65 mg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'85–105 mg', unit:'/Tag', note:''},
+    },
+    ul:'2.000 mg/Tag (EU)',
+    overdoseThreshold:'Ab ~1.000–2.000 mg/Tag',
+    overdoseSymptoms:['Durchfall, Blähungen','Magenprobleme / Übelkeit','Nierensteine (ab >2 g/Tag)','Kopfschmerzen'],
+    foods:[
+      {name:'Sanddorn', amount:'450 mg/100 g'},
+      {name:'Rote Paprika', amount:'140 mg/100 g'},
+      {name:'Brokkoli', amount:'115 mg/100 g'},
+      {name:'Kiwi', amount:'80 mg/100 g'},
+      {name:'Erdbeeren', amount:'60 mg/100 g'},
+      {name:'Orange', amount:'50 mg/100 g'},
+    ],
+    foodNote:'Hitzeempfindlich – schonend zubereiten',
+    interactions:[
+      {level:'ok', text:'Eisen: verbessert Aufnahme um bis zu 300% (positiv!)'},
+      {level:'warning', text:'Vitamin B12: sehr hohe Dosen können B12 abbauen'},
+      {level:'warning', text:'Chemotherapie: Rücksprache erforderlich'},
+    ]
+  },
+  {
+    id:'vitd', name:'Vitamin D3', subtitle:'Cholecalciferol', icon:'☀️',
+    category:'Vitamin', catColor:'#b45309', catBg:'#fffbeb',
+    timing:'Frühstück', timingIcon:'🌅',
+    dosage:{
+      mann:     {amount:'20 µg (800 IE)', unit:'/Tag', note:''},
+      frau:     {amount:'20 µg (800 IE)', unit:'/Tag', note:''},
+      schwanger:{amount:'20 µg (800 IE)', unit:'/Tag', note:'Oft 50 µg (2000 IE) empfohlen'},
+      stillen:  {amount:'20 µg (800 IE)', unit:'/Tag', note:'Zusätzlich D-Tropfen für Säugling!'},
+      kind_1_3: {amount:'10 µg (400 IE)', unit:'/Tag', note:'Säugling: Tropfen obligat'},
+      kind_4_6: {amount:'15 µg (600 IE)', unit:'/Tag', note:''},
+      kind_7_12:{amount:'15–20 µg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'20 µg (800 IE)', unit:'/Tag', note:''},
+    },
+    ul:'100 µg (4.000 IE)/Tag',
+    overdoseThreshold:'Ab dauerhaft >100 µg/Tag',
+    overdoseSymptoms:['Hyperkalzämie (zu viel Calcium)','Übelkeit, Erbrechen','Nierenversagen / Nierensteine','Calciumablagerungen in Organen'],
+    foods:[
+      {name:'Lachs', amount:'~16 µg/100 g'},
+      {name:'Hering', amount:'~7,8 µg/100 g'},
+      {name:'Thunfisch (Dose)', amount:'~5,9 µg/100 g'},
+      {name:'Eier (Eigelb)', amount:'~2 µg/Stück'},
+      {name:'UV-Champignons', amount:'~10 µg/100 g'},
+    ],
+    foodNote:'80–90% des Bedarfs wird über Sonnenlicht (UVB) produziert',
+    interactions:[
+      {level:'ok', text:'Vitamin K2: SYNERGISTISCH – K2 lenkt Calcium in Knochen'},
+      {level:'ok', text:'Magnesium: wird für D3-Aktivierung benötigt'},
+      {level:'danger', text:'Thiazid-Diuretika: erhöhtes Hyperkalzämie-Risiko'},
+      {level:'warning', text:'Kortikosteroide: senken Vitamin-D-Spiegel'},
+    ]
+  },
+  {
+    id:'vitk', name:'Vitamin K', subtitle:'K1 (Phyllochinon) / K2 (MK-7)', icon:'🥬',
+    category:'Vitamin', catColor:'#166534', catBg:'#f0fdf4',
+    timing:'Abendessen', timingIcon:'🌆',
+    dosage:{
+      mann:     {amount:'70 µg K1', unit:'/Tag', note:'K2 (MK-7): 45–200 µg zusätzlich sinnvoll'},
+      frau:     {amount:'60 µg K1', unit:'/Tag', note:'K2 (MK-7): 45–200 µg zusätzlich'},
+      schwanger:{amount:'60 µg K1', unit:'/Tag', note:'K2 wichtig für Kindesentwicklung'},
+      stillen:  {amount:'60 µg K1', unit:'/Tag', note:'Neugeborene erhalten K-Prophylaxe'},
+      kind_1_3: {amount:'15 µg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'20 µg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'30–40 µg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'50–70 µg', unit:'/Tag', note:''},
+    },
+    ul:'K1/K2: kein UL bekannt. K3 (synth.): toxisch!',
+    overdoseThreshold:'K1/K2 unkritisch',
+    overdoseSymptoms:['K1/K2: keine bekannte Toxizität','K3 (synthetisch, Menadion): Hämolyse, Leberschäden'],
+    foods:[
+      {name:'Grünkohl (K1)', amount:'817 µg/100 g'},
+      {name:'Spinat (K1)', amount:'483 µg/100 g'},
+      {name:'Brokkoli (K1)', amount:'102 µg/100 g'},
+      {name:'Natto (K2)', amount:'~1.000 µg/100 g'},
+      {name:'Gouda (K2)', amount:'~75 µg/100 g'},
+    ],
+    foodNote:'K1 in Gemüse, K2 (MK-7) in fermentierten Lebensmitteln',
+    interactions:[
+      {level:'danger', text:'Marcumar / Warfarin: KONTRAINDIKATION – Vitamin-K-Antagonisten!'},
+      {level:'ok', text:'Vitamin D3: synergistisch (Calciumverwertung)'},
+      {level:'warning', text:'Antibiotika: reduzieren K2-Produktion im Darm'},
+    ]
+  },
+  {
+    id:'vitb12', name:'Vitamin B12', subtitle:'Cobalamin', icon:'🔵',
+    category:'Vitamin', catColor:'#1d4ed8', catBg:'#eff6ff',
+    timing:'Frühstück', timingIcon:'🌅',
+    dosage:{
+      mann:     {amount:'4 µg', unit:'/Tag', note:'Veganer: 250 µg Supplement'},
+      frau:     {amount:'4 µg', unit:'/Tag', note:'Veganer: 250 µg Supplement'},
+      schwanger:{amount:'4,5 µg', unit:'/Tag', note:'Vegane Schwangere: 500+ µg/Tag'},
+      stillen:  {amount:'5,5 µg', unit:'/Tag', note:'Vegane Stillende: 500+ µg unbedingt!'},
+      kind_1_3: {amount:'1 µg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'1,5 µg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'2,5 µg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'3,5–4 µg', unit:'/Tag', note:''},
+    },
+    ul:'Kein UL (wasserlöslich)',
+    overdoseThreshold:'Praktisch keine Toxizität',
+    overdoseSymptoms:['Sehr selten: Akne-ähnliche Reaktionen','Hohe Dosen werden ausgeschieden'],
+    foods:[
+      {name:'Rinderleber', amount:'65 µg/100 g'},
+      {name:'Muscheln / Austern', amount:'20 µg/100 g'},
+      {name:'Lachs', amount:'3,2 µg/100 g'},
+      {name:'Eier', amount:'~2 µg/100 g'},
+      {name:'Vollmilch', amount:'0,9 µg/100 ml'},
+    ],
+    foodNote:'Ausschließlich in tierischen Produkten. Veganer MÜSSEN supplementieren!',
+    interactions:[
+      {level:'danger', text:'Metformin: reduziert B12-Aufnahme dauerhaft – regelmäßig kontrollieren'},
+      {level:'warning', text:'Protonenpumpenhemmer (Omeprazol): reduzieren Aufnahme'},
+      {level:'warning', text:'Folsäure: hohe Folsäure kann B12-Mangel maskieren!'},
+    ]
+  },
+  {
+    id:'eisen', name:'Eisen', subtitle:'Fe – Häm- & Nicht-Hämeisen', icon:'🩸',
+    category:'Mineralstoff', catColor:'#9f1239', catBg:'#fff1f2',
+    timing:'Nüchtern', timingIcon:'⏰',
+    dosage:{
+      mann:     {amount:'10 mg', unit:'/Tag', note:''},
+      frau:     {amount:'15 mg', unit:'/Tag', note:'Prämenopausal (Menstruationsverluste)'},
+      schwanger:{amount:'30 mg', unit:'/Tag', note:'Nur nach Blutbild!'},
+      stillen:  {amount:'20 mg', unit:'/Tag', note:''},
+      kind_1_3: {amount:'8 mg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'8 mg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'10–12 mg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'12–15 mg', unit:'/Tag', note:'Mädchen ab Menarche: 15 mg'},
+    },
+    ul:'45 mg/Tag',
+    overdoseThreshold:'Ab >45 mg/Tag',
+    overdoseSymptoms:['Verstopfung, schwarzer Stuhl','Übelkeit, Magenschmerzen','Akute Vergiftung (Kinder!): Organversagen','Langfristig: oxidativer Stress'],
+    foods:[
+      {name:'Schweineleber', amount:'18 mg/100 g'},
+      {name:'Kürbiskerne', amount:'8,5 mg/100 g'},
+      {name:'Hirse (roh)', amount:'9 mg/100 g'},
+      {name:'Linsen (gekocht)', amount:'3,3 mg/100 g'},
+      {name:'Spinat (schlecht bioverfügbar)', amount:'3,5 mg/100 g'},
+    ],
+    foodNote:'Hämeisen (Fleisch): 20–30% Bioverfügbarkeit. Pflanzliches Eisen: nur 5–12%. Vitamin C verdreifacht die Aufnahme!',
+    interactions:[
+      {level:'danger', text:'L-Thyroxin: mind. 2–4 h Abstand'},
+      {level:'danger', text:'Calcium: hemmt Aufnahme um 30–40%'},
+      {level:'warning', text:'Zink: gegenseitige Hemmung – mind. 2 h Abstand'},
+      {level:'warning', text:'Kaffee, Tee, Rotwein: Tannine hemmen Aufnahme'},
+      {level:'ok', text:'Vitamin C: erhöht Aufnahme um bis zu 300%'},
+    ]
+  },
+  {
+    id:'zink', name:'Zink', subtitle:'Zn – Spurenelement', icon:'🔷',
+    category:'Spurenelement', catColor:'#0e7490', catBg:'#ecfeff',
+    timing:'Mittagessen', timingIcon:'🌞',
+    dosage:{
+      mann:     {amount:'11–16 mg', unit:'/Tag', note:'Je nach Phytatzufuhr'},
+      frau:     {amount:'7–10 mg', unit:'/Tag', note:'Je nach Phytatzufuhr'},
+      schwanger:{amount:'11 mg', unit:'/Tag', note:''},
+      stillen:  {amount:'13 mg', unit:'/Tag', note:''},
+      kind_1_3: {amount:'3 mg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'5 mg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'7–8 mg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'9–11 mg', unit:'/Tag', note:''},
+    },
+    ul:'25 mg/Tag',
+    overdoseThreshold:'Ab >40 mg/Tag dauerhaft',
+    overdoseSymptoms:['Übelkeit, Erbrechen (ab 50 mg)','Kupfermangel bei Langzeiteinnahme','Geschwächtes Immunsystem (paradox)'],
+    foods:[
+      {name:'Austern', amount:'~59 mg/100 g'},
+      {name:'Kürbiskerne', amount:'~7,5 mg/100 g'},
+      {name:'Rinderhack', amount:'~4,5 mg/100 g'},
+      {name:'Gouda', amount:'~4 mg/100 g'},
+      {name:'Haferflocken', amount:'~3,5 mg/100 g'},
+    ],
+    foodNote:'Phytate (Getreide/Hülsenfrüchte) hemmen Aufnahme – Einweichen hilft',
+    interactions:[
+      {level:'warning', text:'Eisen: gegenseitige Hemmung – mind. 2 h Abstand'},
+      {level:'warning', text:'Calcium: hemmt Zinkaufnahme'},
+      {level:'warning', text:'Bei >15 mg/Tag: immer Kupfer (1–2 mg) mitnehmen!'},
+      {level:'warning', text:'Tetracycline / Chinolone: mind. 3 h Abstand'},
+    ]
+  },
+  {
+    id:'selen', name:'Selen', subtitle:'Se – Spurenelement', icon:'🌰',
+    category:'Spurenelement', catColor:'#047857', catBg:'#ecfdf5',
+    timing:'Frühstück', timingIcon:'☀️',
+    dosage:{
+      mann:     {amount:'70 µg', unit:'/Tag', note:''},
+      frau:     {amount:'60 µg', unit:'/Tag', note:''},
+      schwanger:{amount:'60 µg', unit:'/Tag', note:''},
+      stillen:  {amount:'75 µg', unit:'/Tag', note:''},
+      kind_1_3: {amount:'15 µg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'25 µg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'35–45 µg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'55–70 µg', unit:'/Tag', note:''},
+    },
+    ul:'255 µg/Tag (EFSA)',
+    overdoseThreshold:'Ab >300–400 µg/Tag',
+    overdoseSymptoms:['Selenose: Haarausfall, brüchige Nägel','Knoblauchgeruch aus Mund und Haut','Nervenschäden, Kribbeln'],
+    foods:[
+      {name:'Paranuss ⚠️', amount:'~1.917 µg/100 g'},
+      {name:'Thunfisch', amount:'~90 µg/100 g'},
+      {name:'Hühnerbrust', amount:'~28 µg/100 g'},
+      {name:'Eier', amount:'~14 µg/100 g'},
+      {name:'Vollkornbrot', amount:'~10 µg/100 g'},
+    ],
+    foodNote:'⚠️ Paranüsse: Gehalt stark variiert – 1–2 Nüsse täglich reichen aus!',
+    interactions:[
+      {level:'warning', text:'Vitamin C (sehr hohe Dosen): kann Absorption leicht mindern'},
+      {level:'ok', text:'Vitamin E: synergistisch als Antioxidans'},
+    ]
+  },
+  {
+    id:'magnesium', name:'Magnesium', subtitle:'Mg – Mineralstoff', icon:'🔋',
+    category:'Mineralstoff', catColor:'#4f46e5', catBg:'#eef2ff',
+    timing:'Vor dem Schlafen', timingIcon:'🌙',
+    dosage:{
+      mann:     {amount:'350 mg', unit:'/Tag', note:'Supplement-UL: 250 mg; Rest über Nahrung'},
+      frau:     {amount:'300 mg', unit:'/Tag', note:'Supplement-UL: 250 mg; Rest über Nahrung'},
+      schwanger:{amount:'310 mg', unit:'/Tag', note:''},
+      stillen:  {amount:'390 mg', unit:'/Tag', note:''},
+      kind_1_3: {amount:'80 mg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'120 mg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'170–250 mg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'310–400 mg', unit:'/Tag', note:''},
+    },
+    ul:'250 mg/Tag aus Supplementen',
+    overdoseThreshold:'Ab >250 mg/Tag (Supplement)',
+    overdoseSymptoms:['Durchfall (häufig, harmlos)','Übelkeit, Bauchkrämpfe','Extreme Dosen: Herzrhythmusstörungen'],
+    foods:[
+      {name:'Kürbiskerne', amount:'534 mg/100 g'},
+      {name:'Sonnenblumenkerne', amount:'420 mg/100 g'},
+      {name:'Mandeln', amount:'270 mg/100 g'},
+      {name:'Vollkornbrot', amount:'90 mg/100 g'},
+      {name:'Spinat (gekocht)', amount:'58 mg/100 g'},
+    ],
+    foodNote:'Magnesiumbisglycinat oder -citrat besser verträglich als Oxid',
+    interactions:[
+      {level:'warning', text:'Calcium, Eisen, Zink: zeitlicher Abstand empfohlen'},
+      {level:'warning', text:'Tetracycline / Chinolone: mind. 3 h Abstand'},
+      {level:'ok', text:'Vitamin D3: Magnesium für D3-Aktivierung benötigt'},
+    ]
+  },
+  {
+    id:'folsaeure', name:'Folsäure', subtitle:'Vitamin B9', icon:'🌿',
+    category:'Vitamin', catColor:'#15803d', catBg:'#f0fdf4',
+    timing:'Frühstück', timingIcon:'☀️',
+    dosage:{
+      mann:     {amount:'300 µg', unit:'/Tag', note:'Als Folat-Äquivalent (DFE)'},
+      frau:     {amount:'300 µg', unit:'/Tag', note:'Präkonzeptionell: 400 µg Supplement!'},
+      schwanger:{amount:'550 µg', unit:'/Tag', note:'⚠️ 400 µg synth. ab 4 Wo vor Konzeption!'},
+      stillen:  {amount:'450 µg', unit:'/Tag', note:''},
+      kind_1_3: {amount:'120 µg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'140 µg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'180–240 µg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'300 µg', unit:'/Tag', note:''},
+    },
+    ul:'1.000 µg synthetische Folsäure/Tag',
+    overdoseThreshold:'Ab >1.000 µg synth./Tag',
+    overdoseSymptoms:['Maskiert Vitamin-B12-Mangel (neurolog. Schäden!)','Kann Zellproliferation fördern'],
+    foods:[
+      {name:'Hühnerleber', amount:'590 µg/100 g'},
+      {name:'Edamame', amount:'303 µg/100 g'},
+      {name:'Spinat (roh)', amount:'194 µg/100 g'},
+      {name:'Spargel', amount:'172 µg/100 g'},
+      {name:'Avocado', amount:'81 µg/100 g'},
+    ],
+    foodNote:'Natürliches Folat ist hitzeempfindlich – schonend zubereiten',
+    interactions:[
+      {level:'danger', text:'Methotrexat: direkter Folsäure-Antagonist!'},
+      {level:'warning', text:'B12 zusammen nehmen: hohe Folsäure maskiert B12-Mangel'},
+      {level:'warning', text:'Antiepileptika: reduzieren Folatspiegel'},
+    ]
+  },
+  {
+    id:'jod', name:'Jod', subtitle:'I – Spurenelement', icon:'🫁',
+    category:'Spurenelement', catColor:'#7c3aed', catBg:'#f5f3ff',
+    timing:'Frühstück', timingIcon:'☀️',
+    dosage:{
+      mann:     {amount:'200 µg', unit:'/Tag', note:''},
+      frau:     {amount:'200 µg', unit:'/Tag', note:''},
+      schwanger:{amount:'230 µg', unit:'/Tag', note:'Wichtig für Hirnentwicklung'},
+      stillen:  {amount:'260 µg', unit:'/Tag', note:''},
+      kind_1_3: {amount:'80 µg', unit:'/Tag', note:''},
+      kind_4_6: {amount:'100 µg', unit:'/Tag', note:''},
+      kind_7_12:{amount:'120–140 µg', unit:'/Tag', note:''},
+      kind_13_17:{amount:'200 µg', unit:'/Tag', note:''},
+    },
+    ul:'600 µg/Tag (EU)',
+    overdoseThreshold:'Ab dauerhaft >500 µg/Tag',
+    overdoseSymptoms:['Schilddrüsenfunktionsstörungen','Jod-Akne','Metallischer Geschmack'],
+    foods:[
+      {name:'Kabeljau', amount:'170–243 µg/100 g'},
+      {name:'Nori-Algen ⚠️', amount:'stark variabel!'},
+      {name:'Milch', amount:'~30 µg/100 ml'},
+      {name:'Jodsalz', amount:'~15–20 µg/g'},
+      {name:'Eier', amount:'~13 µg/Stück'},
+    ],
+    foodNote:'⚠️ Algen: extrem hoher & variabler Jodgehalt. Deutschland ist Jodmangelgebiet → Jodsalz verwenden',
+    interactions:[
+      {level:'danger', text:'Hashimoto / Schilddrüsenüberfunktion: nur nach Arzt!'},
+      {level:'danger', text:'Lithium: erhöhtes Hypothyreose-Risiko'},
+      {level:'warning', text:'Schilddrüsenmedikamente: Wechselwirkung möglich'},
+    ]
+  },
+  {
+    id:'coq10', name:'Coenzym Q10', subtitle:'Ubichinon / Ubichinol', icon:'⚡',
+    category:'Sonstige', catColor:'#b45309', catBg:'#fefce8',
+    timing:'Mittagessen', timingIcon:'🌞',
+    dosage:{
+      mann:     {amount:'100–200 mg', unit:'/Tag', note:'Sinnvoll ab ~40 Jahre'},
+      frau:     {amount:'100–200 mg', unit:'/Tag', note:'Sinnvoll ab ~40 Jahre'},
+      schwanger:{amount:'Nicht empfohlen', unit:'', note:'⚠️ Nur nach ärztlicher Rücksprache'},
+      stillen:  {amount:'Nicht empfohlen', unit:'', note:'⚠️ Datenlage unzureichend'},
+      kind_1_3: {amount:'Nicht empfohlen', unit:'', note:''},
+      kind_4_6: {amount:'Nicht empfohlen', unit:'', note:''},
+      kind_7_12:{amount:'Nicht empfohlen', unit:'', note:''},
+      kind_13_17:{amount:'Nur ärztlich', unit:'', note:'Ausnahme bei Statintherapie'},
+    },
+    ul:'Kein UL; bis 3.000 mg/Tag untersucht',
+    overdoseThreshold:'Ab >1.200 mg/Tag',
+    overdoseSymptoms:['Magenprobleme, Übelkeit','Schwindel, Kopfschmerzen','Schlaflosigkeit (wenn abends!)'],
+    foods:[
+      {name:'Rinderhackfleisch', amount:'~3,1 mg/100 g'},
+      {name:'Schweinehack', amount:'~2,4 mg/100 g'},
+      {name:'Erdnüsse', amount:'~2,7 mg/100 g'},
+      {name:'Sesam', amount:'~2,3 mg/100 g'},
+    ],
+    foodNote:'Körper produziert Q10 selbst (sinkt ab 40 J.). Ubichinol besser bioverfügbar',
+    interactions:[
+      {level:'danger', text:'Marcumar / Warfarin: kann Wirkung vermindern'},
+      {level:'ok', text:'Statine: CoQ10 reduziert Statin-Muskelschmerzen'},
+    ]
+  },
+  {
+    id:'kurkuma', name:'Kurkuma / Curcumin', subtitle:'Curcuma longa', icon:'🟡',
+    category:'Sonstige', catColor:'#a16207', catBg:'#fefce8',
+    timing:'Mittagessen', timingIcon:'🍽️',
+    dosage:{
+      mann:     {amount:'500–1.000 mg', unit:'Curcumin/Tag', note:'Nur mit Piperin oder liposomal!'},
+      frau:     {amount:'500–1.000 mg', unit:'Curcumin/Tag', note:'Nur mit Piperin oder liposomal!'},
+      schwanger:{amount:'Nicht empfohlen', unit:'', note:'⚠️ Uterustonisierend in hohen Dosen'},
+      stillen:  {amount:'Nicht empfohlen', unit:'', note:'⚠️ Datenlage unzureichend'},
+      kind_1_3: {amount:'Nicht empfohlen', unit:'', note:''},
+      kind_4_6: {amount:'Nicht empfohlen', unit:'', note:''},
+      kind_7_12:{amount:'Nur ärztlich', unit:'', note:''},
+      kind_13_17:{amount:'Nur ärztlich', unit:'', note:''},
+    },
+    ul:'Kein UL; bis 12 g/Tag untersucht',
+    overdoseThreshold:'Ab >8.000 mg/Tag',
+    overdoseSymptoms:['Magenprobleme / Übelkeit','Durchfall','Gallensteinreizung','Erhöhte Blutungsneigung'],
+    foods:[
+      {name:'Kurkumapulver', amount:'~3,1 g Curcumin/100 g'},
+      {name:'Frische Kurkuma', amount:'~1–3% Curcumin'},
+    ],
+    foodNote:'Piperin (Pfeffer) erhöht Aufnahme um 2000%! Fett verbessert ebenfalls die Absorption.',
+    interactions:[
+      {level:'danger', text:'Blutverdünner (Marcumar, Aspirin): Blutungsrisiko↑'},
+      {level:'warning', text:'Diabetesmedikamente: kann Blutzucker senken'},
+      {level:'warning', text:'Gallensteine: kann Koliken auslösen'},
+    ]
+  },
+];
+
+const schedule = [
+  { id:'nuechtern', icon:'⏰', when:'30–60 min vor dem Frühstück', label:'Nüchtern',
+    color:'#BA1A1A', bg:'#FFDAD6', textColor:'#410002',
+    items:[
+      {suppId:'eisen', hint:'Beste Resorption auf leeren Magen'},
+    ],
+    tip:'💊 Mit Glas Orangensaft (Vitamin C) einnehmen → Aufnahme ×3'
+  },
+  { id:'fruehstueck', icon:'🌅', when:'Zum Frühstück', label:'Frühstück',
+    color:'#006B5B', bg:'#78F8DC', textColor:'#00201A',
+    items:[
+      {suppId:'vitc',      hint:'Direkt nach dem Eisen (Aufnahme-Boost)'},
+      {suppId:'vitd',      hint:'Fettlöslich → mit fetthaltiger Mahlzeit'},
+      {suppId:'omega3',    hint:'Fettlöslich → mit fetthaltiger Mahlzeit'},
+      {suppId:'vitb12',    hint:'Nüchtern oder mit Mahlzeit'},
+      {suppId:'folsaeure', hint:'Mit Mahlzeit'},
+      {suppId:'jod',       hint:'Mit Mahlzeit'},
+      {suppId:'selen',     hint:'Mit Mahlzeit'},
+    ],
+    tip:'🥑 Fettreiche Kost (Ei, Avocado, Öl) steigert Aufnahme von D3 & Omega-3 erheblich'
+  },
+  { id:'mittagessen', icon:'🌞', when:'Zum Mittagessen', label:'Mittagessen',
+    color:'#1B6CA8', bg:'#D0E8FF', textColor:'#001D36',
+    items:[
+      {suppId:'zink',    hint:'Mit Mahlzeit (nüchtern → Übelkeit); mind. 2 h nach Eisen'},
+      {suppId:'coq10',   hint:'Mit Fett; NICHT abends (schlafstörend)'},
+      {suppId:'kurkuma', hint:'Mit Fett + schwarzem Pfeffer (Piperin)'},
+    ],
+    tip:'⚠️ Zink nicht gleichzeitig mit dem Frühstücks-Eisen nehmen'
+  },
+  { id:'abendessen', icon:'🌆', when:'Zum Abendessen', label:'Abendessen',
+    color:'#6B21A8', bg:'#EDE9FE', textColor:'#2E1065',
+    items:[
+      {suppId:'vitk', hint:'Fettlöslich → mit fetthaltiger Mahlzeit; ideal mit D3'},
+    ],
+    tip:null
+  },
+  { id:'schlafen', icon:'🌙', when:'Vor dem Schlafen', label:'Vor dem Schlafen',
+    color:'#1d4ed8', bg:'#DBEAFE', textColor:'#1E3A5F',
+    items:[
+      {suppId:'magnesium', hint:'Muskelentspannend – verbessert Schlafqualität'},
+    ],
+    tip:'😴 Magnesiumbisglycinat oder -citrat bevorzugen – besser verträglich als Oxid'
+  },
+];
+
+// ══════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════
+const profiles = [
+  {id:'mann',      name:'Mann',      desc:'Erwachsener Mann', icon:'👨', color:'#1d4ed8'},
+  {id:'frau',      name:'Frau',      desc:'Erwachsene Frau',  icon:'👩', color:'#be185d'},
+  {id:'schwanger', name:'Schwanger', desc:'In der Schwangerschaft', icon:'🤰', color:'#7c3aed'},
+  {id:'stillen',   name:'Stillend',  desc:'Während der Stillzeit',  icon:'🤱', color:'#0e7490'},
+  {id:'kind',      name:'Kind/Jugendl.', desc:'Altersgruppe auswählen', icon:'👧', color:'#15803d'},
+];
+const ageGroups = [
+  {id:'kind_1_3',  label:'1–3 Jahre'},
+  {id:'kind_4_6',  label:'4–6 Jahre'},
+  {id:'kind_7_12', label:'7–12 Jahre'},
+  {id:'kind_13_17',label:'13–17 Jahre'},
+];
+
+let state = {
+  profile: 'mann',
+  age: 'kind_7_12',
+  filter: 'all',
+  screen: 'home',
+  prevScreen: null,
+};
+
+function getProfileKey() {
+  return state.profile === 'kind' ? state.age : state.profile;
+}
+
+// ══════════════════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════════════════
+const screenTitles = {home:'Supplemente', plan:'Tagesplan', search:'Suche', profile:'Mein Profil', meine:'Meine Supplemente'};
+
+function navTo(screenId) {
+  if (state.screen === screenId) return;
+  const prev = document.getElementById('screen-' + state.screen);
+  const next = document.getElementById('screen-' + screenId);
+  prev.classList.remove('active');
+  prev.classList.add('slide-left');
+  setTimeout(() => prev.classList.remove('slide-left'), 300);
+  next.classList.add('active');
+  state.prevScreen = state.screen;
+  state.screen = screenId;
+  document.getElementById('topTitle').textContent = screenTitles[screenId];
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.screen === screenId);
+  });
+  if (screenId === 'search') {
+    setTimeout(() => document.getElementById('searchInput').focus(), 200);
+  }
+  if (screenId === 'meine') renderMeine();
+  // FAB only on meine screen
+  document.getElementById('mainFab').classList.toggle('visible', screenId === 'meine');
+}
+
+function goBack() { if (state.prevScreen) navTo(state.prevScreen); }
+
+// ══════════════════════════════════════════════════════
+//  RIPPLE EFFECT
+// ══════════════════════════════════════════════════════
+document.addEventListener('pointerdown', function(e) {
+  const el = e.target.closest('.ripple-container');
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const x = e.clientX - rect.left, y = e.clientY - rect.top;
+  const size = Math.max(rect.width, rect.height) * 2;
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple-wave';
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${x - size/2}px;top:${y - size/2}px`;
+  el.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+});
+
+// ══════════════════════════════════════════════════════
+//  BOTTOM SHEET
+// ══════════════════════════════════════════════════════
+function openSheet(suppId) {
+  const s = supplements.find(x => x.id === suppId);
+  if (!s) return;
+  const key = getProfileKey();
+  const d = s.dosage[key] || {amount:'—', unit:'', note:''};
+  const content = document.getElementById('sheetContent');
+
+  // Build dose tabs
+  const doseProfiles = [
+    {id:'mann', label:'👨 Mann'},{id:'frau', label:'👩 Frau'},
+    {id:'schwanger', label:'🤰 Schw.'},{id:'stillen', label:'🤱 Still.'},
+    {id:'kind_7_12', label:'👦 Kind'},
+  ];
+
+  content.innerHTML = `
+    <div class="sheet-header">
+      <div class="sheet-icon">${s.icon}</div>
+      <div class="sheet-title-block">
+        <div class="sheet-title">${s.name}</div>
+        <div class="sheet-sub">${s.subtitle}</div>
+        <span class="sheet-cat-chip" style="background:${s.catBg};color:${s.catColor}">${s.category}</span>
+      </div>
+    </div>
+
+    <div class="sheet-section">
+      <div class="sheet-section-label">📊 Dosierung nach Profil</div>
+      <div class="dose-profile-chips" id="sheetDoseChips">
+        ${doseProfiles.map(p => `<button class="dose-pchip ${key === p.id ? 'active' : ''} ripple-container"
+          onclick="switchSheetDose('${s.id}','${p.id}')">${p.label}</button>`).join('')}
+      </div>
+      <div class="dose-display" id="sheetDoseDisplay">
+        <div class="dose-display-val">${d.amount}</div>
+        <div class="dose-display-unit">${d.unit}</div>
+        ${d.note ? `<div class="dose-display-note">ℹ️ ${d.note}</div>` : ''}
+      </div>
+      <div class="ul-badge">Max: ${s.ul}</div>
+    </div>
+
+    <div class="sheet-section">
+      <div class="sheet-section-label">🥗 Lebensmittelquellen / 100 g</div>
+      ${s.foods.map(f => `<div class="food-item"><span class="food-name-s">${f.name}</span><span class="food-amt">${f.amount}</span></div>`).join('')}
+      ${s.foodNote ? `<div class="food-note-s">ℹ️ ${s.foodNote}</div>` : ''}
+    </div>
+
+    <div class="sheet-section">
+      <div class="sheet-section-label">🚨 Überdosis (${s.overdoseThreshold})</div>
+      <div class="overdose-chips">
+        ${s.overdoseSymptoms.map(sym => `<div class="od-chip">⚠️ ${sym}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="sheet-section">
+      <div class="sheet-section-label">⚠️ Wechselwirkungen</div>
+      <div class="int-list">
+        ${s.interactions.map(i => `<div class="int-item ${i.level}"><div class="int-dot"></div>${i.text}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="sheet-section">
+      <div class="sheet-section-label">⏰ Einnahme-Timing</div>
+      <div style="background:var(--md-surface-var);border-radius:10px;padding:12px 14px;font-size:14px;font-weight:500">
+        ${s.timingIcon} ${s.timing}
+      </div>
+    </div>
+  `;
+
+  const overlay = document.getElementById('sheetOverlay');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchSheetDose(suppId, profileKey) {
+  const s = supplements.find(x => x.id === suppId);
+  const d = s.dosage[profileKey] || {amount:'—', unit:'', note:''};
+  document.querySelectorAll('.dose-pchip').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('sheetDoseDisplay').innerHTML = `
+    <div class="dose-display-val">${d.amount}</div>
+    <div class="dose-display-unit">${d.unit}</div>
+    ${d.note ? `<div class="dose-display-note">ℹ️ ${d.note}</div>` : ''}
+  `;
+}
+
+function closeSheet() {
+  document.getElementById('sheetOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeSheetOnOverlay(e) {
+  if (e.target === document.getElementById('sheetOverlay')) closeSheet();
+}
+
+// Drag to close
+let sheetDragStartY = null;
+const sheet = document.getElementById('bottomSheet');
+sheet.addEventListener('touchstart', e => { sheetDragStartY = e.touches[0].clientY; }, {passive:true});
+sheet.addEventListener('touchmove', e => {
+  if (sheetDragStartY === null) return;
+  const dy = e.touches[0].clientY - sheetDragStartY;
+  if (dy > 0) sheet.style.transform = `translateY(${dy}px)`;
+}, {passive:true});
+sheet.addEventListener('touchend', e => {
+  const dy = sheetDragStartY ? e.changedTouches[0].clientY - sheetDragStartY : 0;
+  sheet.style.transform = '';
+  sheetDragStartY = null;
+  if (dy > 120) closeSheet();
+});
+
+// ══════════════════════════════════════════════════════
+//  HOME SCREEN RENDER
+// ══════════════════════════════════════════════════════
+const categories = ['all', ...new Set(supplements.map(s => s.category))];
+const catLabels = {all:'Alle', Vitamine:'Vitamine', Fettsäuren:'Fettsäuren',
+  Mineralstoff:'Mineralien', Spurenelement:'Spurenelemente', Sonstige:'Sonstige'};
+
+function renderHome() {
+  const key = getProfileKey();
+  // Filter chips
+  const chipsEl = document.getElementById('filterChips');
+  chipsEl.innerHTML = categories.map(cat => `
+    <div class="chip ${state.filter === cat ? 'active' : ''} ripple-container"
+      onclick="setFilter('${cat}')">
+      <span class="chip-check">✓</span>
+      ${catLabels[cat] || cat}
+    </div>`).join('');
+
+  // Supplement list
+  const filtered = state.filter === 'all'
+    ? supplements
+    : supplements.filter(s => s.category === state.filter);
+
+  document.getElementById('suppList').innerHTML = filtered.map(s => {
+    const d = s.dosage[key] || {amount:'—', unit:''};
+    return `<div class="supp-card ripple-container" onclick="openSheet('${s.id}')">
+      <div class="card-icon">${s.icon}</div>
+      <div class="card-body">
+        <div class="card-title">${s.name}</div>
+        <div class="card-subtitle">${s.subtitle}</div>
+        <div class="card-row2">
+          <span class="cat-chip" style="background:${s.catBg};color:${s.catColor}">${s.category}</span>
+          <div class="timing-tag">${s.timingIcon} ${s.timing}</div>
+        </div>
+      </div>
+      <div class="card-dose">
+        <div class="dose-val">${d.amount}</div>
+        <div class="dose-unit">${d.unit}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(cat) {
+  state.filter = cat;
+  renderHome();
+}
+
+// ══════════════════════════════════════════════════════
+//  PLAN SCREEN RENDER
+// ══════════════════════════════════════════════════════
+function renderPlan() {
+  const suppMap = Object.fromEntries(supplements.map(s => [s.id, s]));
+  document.getElementById('planList').innerHTML = schedule.map(ts => `
+    <div class="timeslot-card">
+      <div class="ts-header" style="background:${ts.bg}15">
+        <div class="ts-time-badge" style="background:${ts.bg}">
+          <span style="font-size:22px">${ts.icon}</span>
+        </div>
+        <div class="ts-info">
+          <div class="ts-when" style="color:${ts.color}">${ts.when}</div>
+          <div class="ts-name">${ts.label}</div>
+        </div>
+      </div>
+      <div class="ts-divider"></div>
+      <div class="ts-items">
+        ${ts.items.map(item => {
+          const s = suppMap[item.suppId];
+          return s ? `<div class="ts-item ripple-container" onclick="openSheet('${s.id}')">
+            <div class="ts-item-icon">${s.icon}</div>
+            <div class="ts-item-info">
+              <div class="ts-item-name">${s.name}</div>
+              <div class="ts-item-hint">${item.hint}</div>
+            </div>
+            <div style="color:var(--md-outline);font-size:16px;padding:4px">›</div>
+          </div>` : '';
+        }).join('')}
+      </div>
+      ${ts.tip ? `<div class="ts-tip">${ts.tip}</div>` : ''}
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════
+//  SEARCH SCREEN
+// ══════════════════════════════════════════════════════
+function doSearch(q) {
+  const key = getProfileKey();
+  const term = q.trim().toLowerCase();
+  const results = term.length < 1
+    ? supplements
+    : supplements.filter(s =>
+        s.name.toLowerCase().includes(term) ||
+        s.subtitle.toLowerCase().includes(term) ||
+        s.category.toLowerCase().includes(term)
+      );
+  document.getElementById('searchResults').innerHTML = results.length
+    ? results.map(s => {
+        const d = s.dosage[key] || {amount:'—', unit:''};
+        return `<div class="supp-card ripple-container" onclick="openSheet('${s.id}')">
+          <div class="card-icon">${s.icon}</div>
+          <div class="card-body">
+            <div class="card-title">${s.name}</div>
+            <div class="card-subtitle">${s.subtitle}</div>
+            <div class="card-row2">
+              <span class="cat-chip" style="background:${s.catBg};color:${s.catColor}">${s.category}</span>
+            </div>
+          </div>
+          <div class="card-dose">
+            <div class="dose-val">${d.amount}</div>
+            <div class="dose-unit">${d.unit}</div>
+          </div>
+        </div>`;
+      }).join('')
+    : `<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-text">Kein Ergebnis für „${q}"</div></div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  PROFILE SCREEN RENDER
+// ══════════════════════════════════════════════════════
+function renderProfile() {
+  document.getElementById('profileOptions').innerHTML = profiles.map(p => `
+    <div class="profile-option ${state.profile === p.id ? 'selected' : ''} ripple-container"
+      onclick="setProfile('${p.id}')">
+      <div class="profile-opt-icon">${p.icon}</div>
+      <div class="profile-opt-info">
+        <div class="profile-opt-name">${p.name}</div>
+        <div class="profile-opt-desc">${p.desc}</div>
+      </div>
+      <div class="profile-check">✓</div>
+    </div>`).join('');
+
+  document.getElementById('ageGrid').innerHTML = ageGroups.map(ag => `
+    <div class="age-option ${state.age === ag.id ? 'selected' : ''} ripple-container"
+      onclick="setAge('${ag.id}')">
+      ${ag.label}
+    </div>`).join('');
+
+  const ageSection = document.getElementById('ageSection');
+  ageSection.classList.toggle('visible', state.profile === 'kind');
+}
+
+function setProfile(profileId) {
+  state.profile = profileId;
+  const p = profiles.find(x => x.id === profileId);
+  document.getElementById('profileEmoji').textContent = p.icon;
+  document.getElementById('profileName').textContent = p.name;
+  renderProfile();
+  renderHome();
+  renderMeine();
+}
+
+function setAge(ageId) {
+  state.age = ageId;
+  renderProfile();
+  renderHome();
+  renderMeine();
+}
+
+// ══════════════════════════════════════════════════════
+//  NUTRIENT TARGETS (numeric, for tracking)
+// ══════════════════════════════════════════════════════
+const nutrientTargets = {
+  omega3:    { label:'Omega-3 (DHA/EPA)', icon:'🐟', unit:'mg',
+    rda:{ mann:500,frau:500,schwanger:450,stillen:350,kind_1_3:100,kind_4_6:150,kind_7_12:250,kind_13_17:500 }, ul:5000 },
+  vitc:      { label:'Vitamin C', icon:'🍋', unit:'mg',
+    rda:{ mann:110,frau:95,schwanger:105,stillen:125,kind_1_3:20,kind_4_6:30,kind_7_12:65,kind_13_17:105 }, ul:2000 },
+  vitd:      { label:'Vitamin D3', icon:'☀️', unit:'µg',
+    rda:{ mann:20,frau:20,schwanger:20,stillen:20,kind_1_3:10,kind_4_6:15,kind_7_12:20,kind_13_17:20 }, ul:100 },
+  vitk:      { label:'Vitamin K', icon:'🥬', unit:'µg',
+    rda:{ mann:70,frau:60,schwanger:60,stillen:60,kind_1_3:15,kind_4_6:20,kind_7_12:40,kind_13_17:70 }, ul:99999 },
+  vitb12:    { label:'Vitamin B12', icon:'🔵', unit:'µg',
+    rda:{ mann:4,frau:4,schwanger:4.5,stillen:5.5,kind_1_3:1,kind_4_6:1.5,kind_7_12:2.5,kind_13_17:4 }, ul:99999 },
+  eisen:     { label:'Eisen', icon:'🩸', unit:'mg',
+    rda:{ mann:10,frau:15,schwanger:30,stillen:20,kind_1_3:8,kind_4_6:8,kind_7_12:12,kind_13_17:15 }, ul:45 },
+  zink:      { label:'Zink', icon:'🔷', unit:'mg',
+    rda:{ mann:14,frau:8,schwanger:11,stillen:13,kind_1_3:3,kind_4_6:5,kind_7_12:8,kind_13_17:11 }, ul:25 },
+  selen:     { label:'Selen', icon:'🌰', unit:'µg',
+    rda:{ mann:70,frau:60,schwanger:60,stillen:75,kind_1_3:15,kind_4_6:25,kind_7_12:45,kind_13_17:70 }, ul:255 },
+  magnesium: { label:'Magnesium', icon:'🔋', unit:'mg',
+    rda:{ mann:350,frau:300,schwanger:310,stillen:390,kind_1_3:80,kind_4_6:120,kind_7_12:250,kind_13_17:400 }, ul:250 },
+  folsaeure: { label:'Folsäure (B9)', icon:'🌿', unit:'µg',
+    rda:{ mann:300,frau:300,schwanger:550,stillen:450,kind_1_3:120,kind_4_6:140,kind_7_12:240,kind_13_17:300 }, ul:1000 },
+  jod:       { label:'Jod', icon:'🫁', unit:'µg',
+    rda:{ mann:200,frau:200,schwanger:230,stillen:260,kind_1_3:80,kind_4_6:100,kind_7_12:140,kind_13_17:200 }, ul:600 },
+  coq10:     { label:'Coenzym Q10', icon:'⚡', unit:'mg',
+    rda:{ mann:200,frau:200,schwanger:0,stillen:0,kind_1_3:0,kind_4_6:0,kind_7_12:0,kind_13_17:0 }, ul:3000 },
+  kurkuma:   { label:'Curcumin', icon:'🟡', unit:'mg',
+    rda:{ mann:1000,frau:1000,schwanger:0,stillen:0,kind_1_3:0,kind_4_6:0,kind_7_12:0,kind_13_17:0 }, ul:8000 },
+  calcium:   { label:'Calcium', icon:'🦷', unit:'mg',
+    rda:{ mann:1000,frau:1000,schwanger:1000,stillen:1000,kind_1_3:600,kind_4_6:750,kind_7_12:900,kind_13_17:1200 }, ul:2500 },
+};
+
+// Supplement-ID → Nutrient-Key mapping
+const suppToNutrient = {
+  omega3:'omega3', vitc:'vitc', vitd:'vitd', vitk:'vitk',
+  vitb12:'vitb12', eisen:'eisen', zink:'zink', selen:'selen',
+  magnesium:'magnesium', folsaeure:'folsaeure', jod:'jod',
+  coq10:'coq10', kurkuma:'kurkuma',
+};
+
+// ══════════════════════════════════════════════════════
+//  SUPPLEMENT MIXES (Fertigpräparate)
+// ══════════════════════════════════════════════════════
+const mixPresets = [
+  {
+    id:'femibion3',
+    name:'Femibion 3 Stillzeit',
+    icon:'💊',
+    brand:'Merck / P&G',
+    defaultDose:'1 Tablette + 1 Kapsel',
+    timing:'08:00',
+    note:'Enthält: B-Vitamine, Cholin 130mg, Vitamin A 530µg, E 4,8mg',
+    nutrients:{
+      omega3:200, vitc:70, vitd:20, eisen:14, zink:9,
+      selen:45, jod:150, folsaeure:400, vitb12:5, calcium:160,
+    }
+  },
+  {
+    id:'floradix',
+    name:'Floradix Kräuterblut',
+    icon:'🌿',
+    brand:'Salus Pharma',
+    defaultDose:'3 × 15 ml (= 45 ml)',
+    timing:'07:30',
+    note:'Pflanzliches Eisen-Tonikum; kein Alkohol, kein Jod',
+    nutrients:{
+      eisen:36.8,
+    }
+  },
+];
+
+// ══════════════════════════════════════════════════════
+//  LOCAL STORAGE LOG
+// ══════════════════════════════════════════════════════
+function getTodayKey() {
+  return new Date().toISOString().slice(0,10);
+}
+function loadLog() {
+  try { return JSON.parse(localStorage.getItem('nem_log') || '{}'); } catch { return {}; }
+}
+function saveLog(log) {
+  localStorage.setItem('nem_log', JSON.stringify(log));
+}
+function getTodayEntries() {
+  return (loadLog()[getTodayKey()] || []).sort((a,b) => a.time.localeCompare(b.time));
+}
+function addLogEntry(entry) {
+  const log = loadLog();
+  const key = getTodayKey();
+  if (!log[key]) log[key] = [];
+  log[key].push({...entry, id: Date.now().toString()});
+  saveLog(log);
+}
+function deleteLogEntry(id) {
+  const log = loadLog();
+  const key = getTodayKey();
+  if (log[key]) log[key] = log[key].filter(e => e.id !== id);
+  saveLog(log);
+  renderMeine();
+}
+function getTodayTotals() {
+  const totals = {};
+  getTodayEntries().forEach(entry => {
+    Object.entries(entry.nutrients || {}).forEach(([n, v]) => {
+      totals[n] = (totals[n] || 0) + v;
+    });
+  });
+  return totals;
+}
+
+// ══════════════════════════════════════════════════════
+//  MEINE SCREEN RENDER
+// ══════════════════════════════════════════════════════
+function setMeineTab(tab) {
+  ['overview','log'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+    document.getElementById('subnav-' + t).classList.toggle('active', t === tab);
+  });
+}
+
+function renderMeine() {
+  const profileKey = getProfileKey();
+  const totals = getTodayTotals();
+  const entries = getTodayEntries();
+
+  // Date header
+  const now = new Date();
+  document.getElementById('dashDate').textContent =
+    now.toLocaleDateString('de-DE', {weekday:'long', day:'numeric', month:'long'});
+  const p = profiles.find(x => x.id === state.profile) || profiles[0];
+  document.getElementById('dashProfile').textContent = p.icon + ' ' + p.name;
+
+  // ── Warnings ──
+  const warnings = [];
+  Object.entries(totals).forEach(([key, amount]) => {
+    const t = nutrientTargets[key];
+    if (!t) return;
+    if (t.ul < 99999 && amount > t.ul) {
+      warnings.push({
+        icon: t.icon, label: t.label,
+        text: `${amount.toFixed(1)} ${t.unit} eingenommen — Tolerierbare Obergrenze: ${t.ul} ${t.unit}`,
+        type: 'overdose'
+      });
+    }
+  });
+  const warnEl = document.getElementById('warningsSection');
+  if (warnings.length) {
+    warnEl.innerHTML = `<div style="padding:12px 12px 4px">
+      <div class="progress-section-title" style="color:var(--md-error)">🚨 ÜBERDOSIS-WARNUNGEN</div>
+      ${warnings.map(w => `<div class="warning-card ${w.type}">
+        <div class="warning-icon">${w.icon}</div>
+        <div class="warning-text">
+          <div class="warning-title">⚠️ ${w.label} – Überdosis!</div>
+          <div class="warning-desc">${w.text}</div>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  } else {
+    warnEl.innerHTML = '';
+  }
+
+  // ── Progress Bars ──
+  const trackedKeys = Object.keys(nutrientTargets).filter(k => {
+    const rda = nutrientTargets[k].rda[profileKey];
+    return rda && rda > 0;
+  });
+
+  const hasAnyEntry = entries.length > 0;
+  const progEl = document.getElementById('progressSection');
+
+  if (!hasAnyEntry) {
+    progEl.innerHTML = `<div class="empty-dashboard">
+      <div class="empty-dashboard-icon">💊</div>
+      <div class="empty-dashboard-title">Noch keine Einnahmen heute</div>
+      <div class="empty-dashboard-desc">Tippe auf <strong>+</strong> um deine Supplemente einzutragen.<br>Die Übersicht zeigt dann was fehlt oder zu viel ist.</div>
+    </div>`;
+  } else {
+    // Separate: tracked (>0) vs not started
+    const tracked = trackedKeys.filter(k => (totals[k] || 0) > 0);
+    const notTracked = trackedKeys.filter(k => !(totals[k] || 0));
+
+    let html = '<div class="progress-section">';
+    if (tracked.length) {
+      html += '<div class="progress-section-title">📊 Tagesfortschritt</div>';
+      tracked.forEach(key => html += buildProgressCard(key, totals[key] || 0, profileKey));
+    }
+    if (notTracked.length) {
+      html += '<div class="progress-section-title" style="margin-top:8px">⬜ Noch nicht eingetragen</div>';
+      notTracked.forEach(key => html += buildProgressCard(key, 0, profileKey));
+    }
+    html += '</div>';
+    progEl.innerHTML = html;
+  }
+
+  // ── Log List ──
+  const logEl = document.getElementById('logSection');
+  if (!entries.length) {
+    logEl.innerHTML = `<div class="empty-log">
+      <div class="empty-log-icon">📋</div>
+      <div>Noch keine Einnahmen für heute</div>
+    </div>`;
+  } else {
+    logEl.innerHTML = `<div class="log-section-label">Heute eingenommen</div>` +
+      entries.map(e => `
+        <div class="log-entry">
+          <div class="log-entry-icon">${e.icon}</div>
+          <div class="log-entry-info">
+            <div class="log-entry-name">${e.label}</div>
+            <div class="log-entry-meta">${e.amountLabel}${e.note ? ' · ' + e.note : ''}</div>
+          </div>
+          <div class="log-entry-time">${e.time}</div>
+          <button class="log-delete-btn" onclick="deleteLogEntry('${e.id}')" title="Löschen">✕</button>
+        </div>`).join('');
+  }
+}
+
+function buildProgressCard(key, amount, profileKey) {
+  const t = nutrientTargets[key];
+  const rda = t.rda[profileKey] || 1;
+  const pct = Math.min((amount / rda) * 100, 100);
+  const overPct = amount > rda ? Math.min(((amount - rda) / rda) * 100, 100) : 0;
+  const isOver = t.ul < 99999 && amount > t.ul;
+  const fillClass = isOver ? 'over' : (pct >= 80 ? 'ok' : 'low');
+
+  let statusTag = '';
+  if (amount === 0) statusTag = `<span class="nutrient-status-tag zero">Noch nicht eingenommen</span>`;
+  else if (isOver) statusTag = `<span class="nutrient-status-tag over">⚠️ Über UL (${t.ul} ${t.unit})</span>`;
+  else if (pct >= 100) statusTag = `<span class="nutrient-status-tag ok">✅ Tagesbedarf gedeckt</span>`;
+  else if (pct >= 80) statusTag = `<span class="nutrient-status-tag ok">Fast erreicht (${Math.round(pct)}%)</span>`;
+  else statusTag = `<span class="nutrient-status-tag low">Noch ${(rda - amount).toFixed(1)} ${t.unit} fehlen</span>`;
+
+  return `<div class="nutrient-card">
+    <div class="nutrient-row1">
+      <div class="nutrient-name">${t.icon} ${t.label}</div>
+      <div class="nutrient-amounts">
+        <div class="nutrient-taken">${amount > 0 ? amount.toFixed(amount < 10 ? 1 : 0) : '0'} ${t.unit}</div>
+        <div class="nutrient-rda">Ziel: ${rda} ${t.unit}</div>
+      </div>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill ${fillClass}" style="width:${pct}%"></div>
+    </div>
+    ${statusTag}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════
+//  ADD ENTRY SHEET
+// ══════════════════════════════════════════════════════
+let selectedAddItem = null; // { type: 'mix'|'supp', id, name, icon, defaultNutrients, defaultDose }
+
+function openAddEntrySheet() {
+  selectedAddItem = null;
+  document.getElementById('addFormFooter').classList.remove('visible');
+  document.getElementById('addSearchInput').value = '';
+  // Set default time to now
+  const now = new Date();
+  document.getElementById('addTime').value =
+    String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  filterAddItems('');
+  document.getElementById('addSheetOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('addSearchInput').focus(), 300);
+}
+
+function closeAddEntrySheet() {
+  document.getElementById('addSheetOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeAddSheetOnOverlay(e) {
+  if (e.target === document.getElementById('addSheetOverlay')) closeAddEntrySheet();
+}
+
+function filterAddItems(query) {
+  const q = query.toLowerCase().trim();
+  const allItems = [];
+  // Mixes first
+  mixPresets.forEach(m => allItems.push({
+    type:'mix', id:m.id, name:m.name, icon:m.icon, sub:m.brand + ' · ' + m.defaultDose,
+    defaultDose:m.defaultDose, defaultNutrients:m.nutrients, note:m.note
+  }));
+  // Single supplements
+  supplements.forEach(s => {
+    if (suppToNutrient[s.id]) allItems.push({
+      type:'supp', id:s.id, name:s.name, icon:s.icon, sub:s.subtitle + ' · ' + s.category,
+      defaultDose:'', defaultNutrients:null, note:''
+    });
+  });
+
+  const filtered = q ? allItems.filter(i =>
+    i.name.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q)
+  ) : allItems;
+
+  const mixes = filtered.filter(i => i.type === 'mix');
+  const supps = filtered.filter(i => i.type === 'supp');
+
+  let html = '';
+  if (mixes.length) {
+    html += '<div class="add-section-label">⭐ Fertigpräparate</div>';
+    mixes.forEach(item => html += buildAddItem(item));
+    if (supps.length) html += '<div class="add-divider"></div>';
+  }
+  if (supps.length) {
+    html += '<div class="add-section-label">Einzelne Supplemente</div>';
+    supps.forEach(item => html += buildAddItem(item));
+  }
+  if (!filtered.length) {
+    html = '<div style="text-align:center;padding:32px 20px;color:var(--md-on-surface-var)">Kein Ergebnis</div>';
+  }
+  document.getElementById('addItemsList').innerHTML = html;
+}
+
+function buildAddItem(item) {
+  const sel = selectedAddItem && selectedAddItem.id === item.id;
+  return `<div class="add-item ${sel ? 'selected' : ''} ripple-container"
+    onclick="selectAddItem(${JSON.stringify(item).replace(/"/g,'&quot;')})">
+    <div class="add-item-icon">${item.icon}</div>
+    <div class="add-item-info">
+      <div class="add-item-name">${item.name}</div>
+      <div class="add-item-sub">${item.sub}</div>
+    </div>
+    <div class="add-item-check">✓</div>
+  </div>`;
+}
+
+function selectAddItem(item) {
+  selectedAddItem = item;
+  // Update amount placeholder / value
+  document.getElementById('addAmount').value = item.defaultDose || '';
+  document.getElementById('addFormFooter').classList.add('visible');
+  filterAddItems(document.getElementById('addSearchInput').value);
+  // Scroll to bottom of sheet
+  setTimeout(() => {
+    document.getElementById('addSheetContent').scrollTop = 9999;
+  }, 50);
+}
+
+function saveEntry() {
+  if (!selectedAddItem) return;
+  const time = document.getElementById('addTime').value || '08:00';
+  const amountLabel = document.getElementById('addAmount').value || selectedAddItem.defaultDose;
+
+  let nutrients = {};
+  if (selectedAddItem.type === 'mix') {
+    nutrients = {...selectedAddItem.defaultNutrients};
+  } else {
+    // Single supplement: try to parse amount from the amountLabel
+    const match = amountLabel.match(/[\d.,]+/);
+    const numVal = match ? parseFloat(match[0].replace(',','.')) : 0;
+    const nKey = suppToNutrient[selectedAddItem.id];
+    if (nKey && numVal > 0) nutrients[nKey] = numVal;
+  }
+
+  addLogEntry({
+    time, amountLabel,
+    label: selectedAddItem.name,
+    icon: selectedAddItem.icon,
+    note: selectedAddItem.note || '',
+    nutrients,
+  });
+
+  closeAddEntrySheet();
+  renderMeine();
+  // Switch to overview tab to show result
+  setMeineTab('overview');
+  if (state.screen !== 'meine') navTo('meine');
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+function init() {
+  // Check for ?screen= deep link
+  const params = new URLSearchParams(location.search);
+  const startScreen = params.get('screen');
+
+  renderHome();
+  renderPlan();
+  renderProfile();
+  renderMeine();
+  doSearch('');
+
+  if (startScreen && ['home','plan','search','profile'].includes(startScreen)) {
+    navTo(startScreen);
+  }
+
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // Show install prompt awareness
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+}
+
+init();
+</script>
+</body>
+</html>
